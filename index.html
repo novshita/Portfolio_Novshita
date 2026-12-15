@@ -461,8 +461,8 @@ section,footer{scroll-margin-top:72px}
 .bl li::before{content:"";position:absolute;left:0;top:10px;width:7px;height:2px;background:#A78BFA}
 .pc{padding:0;overflow:hidden;display:flex;flex-direction:column}
 .pimg{overflow:hidden;border-bottom:1px solid rgba(255,255,255,.09)}
-.pimg .slot{border-radius:0;border:0;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.pc:hover .pimg .slot{transform:scale(1.05)}
+.pimg .slot,.pimg img{border-radius:0;border:0;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pc:hover .pimg .slot,.pc:hover .pimg img{transform:scale(1.05)}
 .pb{padding:26px;display:flex;flex-direction:column;gap:12px;flex:1}
 .pb h4{margin:0}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
@@ -563,7 +563,7 @@ section,footer{scroll-margin-top:72px}
     <div class="rv">
       <div class="eyebrow"><i></i>02<b>Research</b></div>
       <h2 class="h2">Understanding the problem before solving it</h2>
-      <p class="lede">One project told in order: the problem, the decisions, the prototype and the outcome.</p>
+      <p class="lede">Three projects, each told in order: the problem, the decisions, the prototype and the outcome.</p>
     </div>
     <sc-if value="{{ full }}" hint-placeholder-val="{{ false }}">
     <div class="rv" style="margin-top:40px">
@@ -599,17 +599,17 @@ section,footer{scroll-margin-top:72px}
       <article class="card hv c7 rv">
         <span class="lab">Project overview</span>
         <h4 style="font-size:28px"><span>{{ cs.name }}</span></h4>
-        <p><span>DocInsight is for people who handle piles of PDFs, such as invoices, contracts and bank statements, and need the key facts out of them fast. It pulls those fields out, flags what it is not sure about, and lets you ask questions across several documents, with answers that point back to the source.</span></p>
+        <p><span>{{ cs.desc }}</span></p>
         <div class="meta">
-          <div><span class="lab">Role</span><span>Product flow, interface, front-end code and hosting</span></div>
-          <div><span class="lab">Timeline</span><span class="ph">[Duration]</span></div>
-          <div><span class="lab">Team</span><span class="ph">[Team size]</span></div>
-          <div><span class="lab">Tools</span><span>React, Vite, Vitest, hand-written CSS, GitHub, Vercel</span></div>
+          <div><span class="lab">Role</span><span>{{ cs.role }}</span></div>
+          <div><span class="lab">Timeline</span><span class="{{ cs.tc }}">{{ cs.time }}</span></div>
+          <div><span class="lab">Team</span><span class="{{ cs.tc }}">{{ cs.team }}</span></div>
+          <div><span class="lab">Tools</span><span>{{ cs.tools }}</span></div>
         </div>
       </article>
       <article class="card tg c5 rv">
         <span class="lab">Problem statement</span>
-        <p class="hd" style="font-size:24px;line-height:1.3;color:#F5F5F7;margin-top:14px;font-weight:500"><span>People who handle piles of PDFs struggle to get key facts out of them fast, because finding a due date or a total means opening each file.</span></p>
+        <p class="hd" style="font-size:24px;line-height:1.3;color:#F5F5F7;margin-top:14px;font-weight:500"><span class="{{ cs.pc }}">{{ cs.problem }}</span></p>
       </article>
 
       <article class="card hv c4 rv">
@@ -1001,7 +1001,7 @@ section,footer{scroll-margin-top:72px}
 
     <div class="bento" style="margin-top:56px">
       <article class="card hv pc c7 rv">
-        <div class="pimg"><div data-picture-slot="" style="width:100%;aspect-ratio:16/10" class="slot">Project 1 preview</div></div>
+        <div class="pimg"><img src="images/docinsight.png" alt="DocInsight sign-in page with the product tagline and an extracted invoice preview" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block"></div>
         <div class="pb">
           <div class="chips"><span class="chip v">Web app prototype</span><span class="chip">React</span><span class="chip">Vite</span><span class="chip">JavaScript</span><span class="chip">Vercel</span></div>
           <h4>DocInsight</h4>
@@ -1010,20 +1010,20 @@ section,footer{scroll-margin-top:72px}
         </div>
       </article>
       <article class="card hv pc c5 rv">
-        <div class="pimg"><div data-picture-slot="" style="width:100%;aspect-ratio:16/10" class="slot">Project 2 preview</div></div>
+        <div class="pimg"><img src="images/rate-my-interview.png" alt="Rate My Interview landing page" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block"></div>
         <div class="pb">
-          <div class="chips"><span class="chip v">AI app</span><span class="chip">Claude API</span><span class="chip">Node.js</span><span class="chip">FastAPI</span><span class="chip">Docker</span><span class="chip">SQLite</span></div>
+          <div class="chips"><span class="chip v">AI app</span><span class="chip">Ollama (llama3.2)</span><span class="chip">FastAPI</span><span class="chip">SQLite</span><span class="chip">Docker</span></div>
           <h4>Rate My Interview App</h4>
-          <p>Parses a resume PDF with the Claude API and generates 8 tailored interview questions across 4 categories. Answers get an AI score from 0 to 10, with feedback on each answer and a results dashboard.</p>
+          <p>Reads a resume PDF and uses a local Ollama model (llama3.2) to write 8 interview questions across 4 categories. Answers get an AI score from 0 to 10, with feedback on each answer and a results dashboard.</p>
           <div class="acts"><button class="btn btn-s btn-sm" disabled="" aria-disabled="true">View Case Study</button><a class="btn btn-s btn-sm" href="https://github.com/novshita/Rate-My-Interview-App" target="_blank" rel="noopener noreferrer">GitHub</a></div>
         </div>
       </article>
       <article class="card hv pc c5 rv">
-        <div class="pimg"><div data-picture-slot="" style="width:100%;aspect-ratio:16/10" class="slot">Project 3 preview</div></div>
+        <div class="pimg"><img src="images/ai-chatbot.png" alt="AI Chatbot home page where a student enters a topic or question" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block"></div>
         <div class="pb">
           <div class="chips"><span class="chip v">AI assistant</span><span class="chip">Flask</span><span class="chip">Google Gemini API</span><span class="chip">SQLAlchemy</span><span class="chip">SQLite</span></div>
           <h4>AI Chat-Bot for Personalized Student Assistance</h4>
-          <p>A virtual assistant that helps students with course content, exam preparation and well-being. It combines rule-based intent classification with learning paths, quizzes and video recommendations.</p>
+          <p>A learning assistant for students. Enter a topic or a question, and it builds a learning path, explains each module, recommends videos and generates quizzes, with an AI tutor chat on every module page.</p>
           <div class="acts"><button class="btn btn-s btn-sm" disabled="" aria-disabled="true">View Case Study</button><a class="btn btn-s btn-sm" href="https://github.com/novshita/AI-Student-Chatbot" target="_blank" rel="noopener noreferrer">GitHub</a></div>
         </div>
       </article>
@@ -1159,9 +1159,36 @@ class Component extends DCLogic {
     const csData = [{
       name: 'DocInsight',
       core: 'A document workspace where every extracted field and answer shows its source, so people can check it in one click.',
-      ov: 'For people who handle piles of PDFs, like invoices, contracts and bank statements. I designed the product flow and interface, and built the front end.',
+      ov: 'For people who handle piles of PDFs, like invoices, contracts and bank statements. In a team of 4, I planned the product, designed the screens and visual interface, and wrote the front-end code.',
       ld: 'I replaced a five-page flow with one workspace and made upload an overlay, so people do not lose their place.',
-      oc: 'A live front-end prototype: upload or try samples, review extracted fields, ask questions across up to 5 documents, and export. Extraction and AI answers are simulated. Not tested with users yet.'
+      oc: 'A live front-end prototype: upload or try samples, review extracted fields, ask questions across up to 5 documents, and export. Extraction and AI answers are simulated. Not tested with users yet.',
+      desc: 'DocInsight is for people who handle piles of PDFs, such as invoices, contracts and bank statements, and need the key facts out of them fast. It pulls those fields out, flags what it is not sure about, and lets you ask questions across several documents, with answers that point back to the source.',
+      role: 'Planning, screen design, visual and UI design, front-end code',
+      time: 'About 2 months', team: 'Team of 4', tc: '', pc: '',
+      tools: 'React, Vite, Vitest, hand-written CSS, GitHub, Vercel',
+      problem: 'People who handle piles of PDFs struggle to get key facts out of them fast, because finding a due date or a total means opening each file.'
+    }, {
+      name: 'AI Chatbot for Personalized Student Assistance',
+      core: 'A learning assistant that turns any topic into a 6-module path with explanations, videos and quizzes, and an AI tutor on every module page.',
+      ov: "For students and self-learners who don't know where to start. I designed and built it alone, over about two months.",
+      ld: 'I put the AI chat on every module page, so students can ask a question without leaving the lesson.',
+      oc: 'A working web app with accounts, saved learning paths, graded quizzes and a Gemini-powered tutor. Tried by two friends; no structured user testing yet.',
+      desc: 'The AI Chatbot for Personalized Student Assistance is a Flask web app for students and self-learners. Enter a topic or a question, and it builds a 6-module learning path with explanations, a YouTube tutorial for each subtopic and a 5-question quiz for each module, plus an AI chat on every module page.',
+      role: 'Product, interface, front end and back end',
+      time: 'About 2 months', team: 'Solo', tc: '', pc: '',
+      tools: 'Flask, Google Gemini API, SQLAlchemy, SQLite, Jinja2, HTML and CSS. Built with Claude as an AI coding assistant.',
+      problem: "Students learning a new subject online don't know where to start, get scattered search results, and have no easy way to check what they understood."
+    }, {
+      name: 'Rate My Interview',
+      core: 'A practice interview app that writes questions from your resume and scores every answer, in a calm interface built to keep text readable.',
+      ov: 'My own practice project, built to understand the concepts behind a full-stack AI app. I built it alone over about three months.',
+      ld: 'I moved from a strong yellow look to cream with pink particles. It is calmer and keeps text readable.',
+      oc: 'A working app: upload a resume, answer 8 tailored questions, get a score and feedback on each answer, and see a results page. Runs locally with Ollama. Not tested with users yet.',
+      desc: 'Rate My Interview is a practice interview app. Upload your resume, pick a role and level, and a local AI model writes 8 questions around your own experience, then scores and critiques every answer. A results page shows an overall score, a breakdown by category and a review of each question.',
+      role: 'Product, interface, front end and back end',
+      time: 'About 3 months', team: 'Solo', tc: '', pc: 'ph',
+      tools: 'FastAPI, Ollama (llama3.2), SQLAlchemy, SQLite, pdfplumber, Docker, HTML and CSS. Built with Claude Code as the coding assistant, from my own designs.',
+      problem: '[Who] struggles to [do what] because [why], which leads to [consequence].'
     }];
     const csBtns = csData.map((c, i) => ({ label: 'Case study ' + (i + 1), on: s.csi === i, pick: () => this.setState({ csi: i }) }));
 
