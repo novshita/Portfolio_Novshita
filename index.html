@@ -2,6 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <title>Novshita A | Portfolio</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <script src="vendor/react.production.min.js"></script>
 <script src="vendor/react-dom.production.min.js"></script>
 <script src="vendor/runtime.js"></script>
@@ -282,76 +283,131 @@
 }
 </style>
 <style>
-:root{--bg:#101014;--s1:#17171E;--s2:#1F1F29;--ln:rgba(255,255,255,.09);--tx:#F5F5F7;--mu:#A1A1AA;--vi:#A78BFA;--vi2:#7C5CF0;--pe:#FFB38A;--r:14px}
+:root{--r:14px;color-scheme:dark;--bg:#101014;--bg2:#13131A;--s1:#17171E;--s2:#1F1F29;--s3:#2A2A35;--tx:#F5F5F7;--tx2:#D4D4D8;--mu:#A1A1AA;--vi:#A78BFA;--vi2:#7C5CF0;--vi3:#C4B5FD;--vih:#BBA5FC;--pe:#FFB38A;--w:255,255,255;--vr:167,139,250;--pr:255,179,138;--bgr:16,16,20;--s1r:23,23,30;--v2r:124,92,240}
+:root[data-theme=light]{color-scheme:light;--bg:#FBF7F0;--bg2:#F4EEE3;--s1:#FFFFFF;--s2:#F7F1E8;--s3:#E4DACA;--tx:#1B1530;--tx2:#3A3350;--mu:#5E5870;--vi:#6D4AE0;--vi2:#7C5CF0;--vi3:#5B3BC9;--vih:#5A3AC8;--pe:#C2561A;--w:27,21,48;--vr:109,74,224;--pr:194,86,26;--bgr:251,247,240;--s1r:255,255,255;--v2r:124,92,240}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 html,body{margin:0}
-body{background:#101014;color:#F5F5F7;font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+body{background:var(--bg);color:var(--tx);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
 h1,h2,h3,h4,p,ul,ol{margin:0;padding:0}
 ul,ol{list-style:none}
 button{font-family:inherit;color:inherit;cursor:pointer}
 a{color:inherit;text-decoration:none}
 section,footer{scroll-margin-top:72px}
-:focus-visible{outline:2px solid #A78BFA;outline-offset:3px;border-radius:6px}
+:focus-visible{outline:2px solid var(--vi);outline-offset:3px;border-radius:6px}
 .hd{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
 .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
 .sec{padding:112px 0;position:relative}
-.eyebrow{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#A78BFA;font-weight:500}
-.eyebrow b{color:#A1A1AA;font-weight:500}
-.eyebrow i{width:28px;height:1px;background:linear-gradient(90deg,#A78BFA,#FFB38A)}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--vi);font-weight:500}
+.eyebrow b{color:var(--mu);font-weight:500}
+.eyebrow i{width:28px;height:1px;background:linear-gradient(90deg,var(--vi),var(--pe))}
 .h2{font-family:'Space Grotesk','Inter',sans-serif;font-size:clamp(34px,4.4vw,56px);line-height:1.08;letter-spacing:-.02em;font-weight:600;margin-top:18px;max-width:820px;text-wrap:balance}
-.lede{color:#A1A1AA;font-size:18px;line-height:1.6;max-width:640px;margin-top:18px;text-wrap:pretty}
+.lede{color:var(--mu);font-size:18px;line-height:1.6;max-width:640px;margin-top:18px;text-wrap:pretty}
 .sub{margin:72px 0 24px;display:flex;flex-direction:column;gap:8px}
 .sub h3{font-family:'Space Grotesk','Inter',sans-serif;font-size:26px;font-weight:600;letter-spacing:-.01em}
-.lab{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#A1A1AA;font-weight:500}
-.ph{color:#FFB38A}
-.muted{color:#A1A1AA}
-.card{background:#17171E;border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:28px;position:relative;transition:border-color .25s,transform .25s,background .25s}
-.card.hv:hover{border-color:rgba(167,139,250,.5);transform:translateY(-3px)}
+.lab{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);font-weight:500}
+.ph{color:var(--pe)}
+.muted{color:var(--mu)}
+.card{background:var(--s1);border:1px solid rgba(var(--w),.09);border-radius:14px;padding:28px;position:relative;transition:border-color .25s,transform .25s,background .25s}
+.card.hv:hover{border-color:rgba(var(--vr),.5);transform:translateY(-3px)}
 .card h4{font-family:'Space Grotesk','Inter',sans-serif;font-size:20px;font-weight:600;letter-spacing:-.01em;margin:10px 0 8px}
-.card p{color:#A1A1AA;font-size:15px;line-height:1.6}
-.tg::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;border-radius:14px 14px 0 0;background:linear-gradient(90deg,#A78BFA,#FFB38A)}
+.card p{color:var(--mu);font-size:15px;line-height:1.6}
+.tg::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;border-radius:14px 14px 0 0;background:linear-gradient(90deg,var(--vi),var(--pe))}
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
 .c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:10px;font-size:15px;font-weight:600;border:1px solid transparent;transition:transform .2s,background .2s,border-color .2s,color .2s}
-.btn-p{background:#A78BFA;color:#101014}
-.btn-p:hover{background:#BBA5FC;transform:translateY(-2px)}
-.btn-s{background:transparent;border-color:rgba(255,255,255,.22);color:#F5F5F7}
-.btn-s:hover{border-color:#A78BFA;color:#C4B5FD;transform:translateY(-2px)}
+.btn-p{background:var(--vi);color:var(--bg)}
+.btn-p:hover{background:var(--vih);transform:translateY(-2px)}
+.btn-s{background:transparent;border-color:rgba(var(--w),.22);color:var(--tx)}
+.btn-s:hover{border-color:var(--vi);color:var(--vi3);transform:translateY(-2px)}
 .btn-sm{min-height:40px;padding:0 18px;font-size:14px}
 .btn[disabled]{opacity:.55;cursor:not-allowed;transform:none;border-style:dashed}
-.chip{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);font-size:13px;color:#A1A1AA}
-.chip.v{border-color:rgba(167,139,250,.4);color:#C4B5FD}
+.chip{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:999px;border:1px solid rgba(var(--w),.12);font-size:13px;color:var(--mu)}
+.chip.v{border-color:rgba(var(--vr),.4);color:var(--vi3)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.pill{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:transparent;font-size:15px;font-weight:500;color:#A1A1AA;transition:all .2s;text-align:left}
-.pill:hover{color:#F5F5F7;border-color:rgba(255,255,255,.3)}
-.pill[aria-pressed=true],.pill[aria-selected=true]{background:#A78BFA;border-color:#A78BFA;color:#101014;font-weight:600}
-.nav{position:sticky;top:0;z-index:50;background:rgba(16,16,20,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.pill{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid rgba(var(--w),.12);background:transparent;font-size:15px;font-weight:500;color:var(--mu);transition:all .2s;text-align:left}
+.pill:hover{color:var(--tx);border-color:rgba(var(--w),.3)}
+.pill[aria-pressed=true],.pill[aria-selected=true]{background:var(--vi);border-color:var(--vi);color:var(--bg);font-weight:600}
+.nav{position:sticky;top:0;z-index:50;background:rgba(var(--bgr),.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(var(--w),.07)}
 .navin{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:68px}
 .brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px}
-.mono{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#A78BFA,#FFB38A);color:#101014;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px}
+.mono{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--vi),var(--pe));color:var(--bg);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px}
 .links{display:flex;gap:4px}
-.nl{padding:10px 14px;border-radius:8px;font-size:14px;color:#A1A1AA;transition:color .2s,background .2s;position:relative}
-.nl:hover{color:#F5F5F7;background:rgba(255,255,255,.05)}
-.nl[aria-current=page]{color:#F5F5F7}
-.nl[aria-current=page]::after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:2px;border-radius:2px;background:linear-gradient(90deg,#A78BFA,#FFB38A)}
-.burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 11px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:transparent}
-.burger span{display:block;height:2px;background:#F5F5F7;border-radius:2px}
-.mnav{display:flex;flex-direction:column;padding:8px 24px 20px;border-top:1px solid rgba(255,255,255,.07)}
-.mnav a{padding:14px 4px;font-size:17px;border-bottom:1px solid rgba(255,255,255,.06)}
-.mnav a[aria-current=page]{color:#A78BFA}
+.nl{padding:10px 14px;border-radius:8px;font-size:14px;color:var(--mu);transition:color .2s,background .2s;position:relative}
+.nl:hover{color:var(--tx);background:rgba(var(--w),.05)}
+.nl[aria-current=page]{color:var(--tx)}
+.nl[aria-current=page]::after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--vi),var(--pe))}
+.burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 11px;border-radius:10px;border:1px solid rgba(var(--w),.14);background:transparent}
+.burger span{display:block;height:2px;background:var(--tx);border-radius:2px}
+.mnav{display:flex;flex-direction:column;padding:8px 24px 20px;border-top:1px solid rgba(var(--w),.07)}
+.mnav a{padding:14px 4px;font-size:17px;border-bottom:1px solid rgba(var(--w),.06)}
+.mnav a[aria-current=page]{color:var(--vi)}
+.tgl{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;border:1px solid rgba(var(--w),.22);background:transparent;color:var(--tx);transition:border-color .2s,color .2s,transform .2s}
+.tgl:hover{border-color:var(--vi);color:var(--vi3);transform:translateY(-2px)}
+
+.hgrid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:56px;align-items:center}
+.hgrid .hcontent{max-width:none}
+.hgrid .eyebrow span{white-space:nowrap}
+.hgrid .eyebrow{flex-wrap:wrap;row-gap:6px}
+.hgrid .h1{font-size:clamp(34px,3.9vw,56px)}
+.mx-morph{position:relative;justify-self:end;width:min(100%,430px);padding-top:18px}
+.mx-tag{position:absolute;top:0;left:14px;z-index:2;display:flex;font:600 11px/1 'Inter',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.mx-tag span{padding:6px 10px;border-radius:999px;border:1px solid rgba(var(--vr),.5);background:var(--bg);color:var(--vi3)}
+.mx-tag .t2{position:absolute;left:0;top:0;white-space:nowrap}
+.mx-tag .t1{animation:mT1 9s ease-in-out infinite}
+.mx-tag .t2{animation:mT2 9s ease-in-out infinite}
+.mx-win{position:relative;padding:16px;margin-top:10px;border-radius:16px;display:flex;flex-direction:column;gap:12px;background:var(--s1);border:1px solid rgba(var(--w),.1);box-shadow:0 40px 90px -40px rgba(var(--v2r),.55);animation:mWin 9s ease-in-out infinite}
+.mx-b{position:relative;border-radius:10px}
+.mx-w{position:absolute;inset:0;border:1px dashed rgba(var(--vr),.75);border-radius:inherit;animation:mWire 9s ease-in-out infinite;pointer-events:none}
+.mx-g{position:absolute;left:12px;height:7px;border-radius:4px;background:rgba(var(--w),.16);animation:mWire 9s ease-in-out infinite}
+.mx-f{position:absolute;inset:0;border-radius:inherit;animation:mUi 9s ease-in-out infinite}
+.mx-c{position:relative;animation:mUi 9s ease-in-out infinite}
+.mx-row{display:flex;gap:12px}
+.mx-row .mx-b{flex:1}
+.mx-h{height:38px}.mx-h .mx-f{background:var(--s2)}
+.mx-h .mx-c{display:flex;align-items:center;justify-content:space-between;height:100%;padding:0 14px;font:600 13px 'Space Grotesk',sans-serif;color:var(--tx)}
+.mx-h .mx-c i{display:flex;gap:5px}.mx-h .mx-c i b{width:7px;height:7px;border-radius:50%;background:var(--vi)}.mx-h .mx-c i b:nth-child(2){background:var(--pe)}.mx-h .mx-c i b:nth-child(3){background:rgba(var(--w),.3)}
+.mx-i{height:104px}.mx-i .mx-f{background:linear-gradient(135deg,var(--vi2),var(--vi) 55%,var(--pe));opacity:.95}
+.mx-i .mx-c{padding:18px;color:#fff;font:600 19px/1.2 'Space Grotesk',sans-serif;max-width:78%;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.mx-i .mx-w{background:linear-gradient(to top right,transparent calc(50% - .5px),rgba(var(--vr),.5),transparent calc(50% + .5px)),linear-gradient(to bottom right,transparent calc(50% - .5px),rgba(var(--vr),.5),transparent calc(50% + .5px))}
+.mx-t{height:70px}.mx-t .mx-f{background:var(--s2);border:1px solid rgba(var(--w),.08)}
+.mx-t .mx-c{padding:12px 14px;font:600 22px 'Space Grotesk',sans-serif;color:var(--tx)}.mx-t .mx-c small{display:block;font:500 11px 'Inter',sans-serif;color:var(--mu);margin-top:2px}
+.mx-btn{height:40px;width:52%}.mx-btn .mx-f{background:var(--vi);border-radius:10px}
+.mx-btn .mx-c{display:flex;align-items:center;justify-content:center;height:100%;font:600 13px 'Inter',sans-serif;color:var(--bg)}
+.mx-code{position:relative;margin:12px 0 0 40px;padding:14px 16px;border-radius:12px;background:#0E0E13;border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 60px -24px rgba(0,0,0,.6);font:12.5px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace;color:#D4D4D8;animation:mCode 9s ease-in-out infinite}
+.mx-code span{display:block;white-space:pre;animation-duration:9s;animation-iteration-count:infinite;animation-timing-function:ease-out}
+.mx-code .k{color:#A78BFA}.mx-code .s{color:#FFB38A}.mx-code .c{color:#7C7C8A}
+@keyframes mWin{0%,30%{background:rgba(var(--s1r),0);border-color:rgba(var(--w),0);box-shadow:0 0 0 0 transparent}46%,88%{background:var(--s1);border-color:rgba(var(--w),.1);box-shadow:0 40px 90px -40px rgba(var(--v2r),.55)}100%{background:rgba(var(--s1r),0);border-color:rgba(var(--w),0);box-shadow:0 0 0 0 transparent}}
+@keyframes mWire{0%,28%{opacity:1}44%,88%{opacity:0}100%{opacity:1}}
+@keyframes mUi{0%,28%{opacity:0;transform:scale(.97)}44%,88%{opacity:1;transform:none}100%{opacity:0;transform:scale(.97)}}
+@keyframes mT1{0%,34%{opacity:1}42%,94%{opacity:0}100%{opacity:1}}
+@keyframes mT2{0%,38%{opacity:0}46%,90%{opacity:1}98%,100%{opacity:0}}
+@keyframes mCode{0%,40%{opacity:0;transform:translateY(10px)}50%,90%{opacity:1;transform:none}100%{opacity:0;transform:translateY(10px)}}
+@keyframes mL0{0%,50%{clip-path:inset(0 100% 0 0)}55%,90%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 100% 0 0)}}
+.mx-code span:nth-child(1){animation-name:mL0}
+@keyframes mL1{0%,56%{clip-path:inset(0 100% 0 0)}61%,90%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 100% 0 0)}}
+.mx-code span:nth-child(2){animation-name:mL1}
+@keyframes mL2{0%,62%{clip-path:inset(0 100% 0 0)}67%,90%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 100% 0 0)}}
+.mx-code span:nth-child(3){animation-name:mL2}
+@keyframes mL3{0%,68%{clip-path:inset(0 100% 0 0)}73%,90%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 100% 0 0)}}
+.mx-code span:nth-child(4){animation-name:mL3}
+@keyframes mL4{0%,74%{clip-path:inset(0 100% 0 0)}79%,90%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 100% 0 0)}}
+.mx-code span:nth-child(5){animation-name:mL4}
+@media (prefers-reduced-motion:reduce){.mx-morph,.mx-win,.mx-w,.mx-g,.mx-f,.mx-c,.mx-code,.mx-code span,.mx-tag span{animation:none!important}.mx-w,.mx-g,.mx-tag .t1{opacity:0}}
+.mx-morph{animation:mxFloat 7s ease-in-out infinite}
+@keyframes mxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .hero{position:relative;overflow:hidden;min-height:820px;display:flex;flex-direction:column;justify-content:center;padding:120px 0 72px}
 .hbg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.gridl{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 70% 40%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 70% 40%,#000 10%,transparent 75%)}
+.gridl{position:absolute;inset:0;background-image:linear-gradient(rgba(var(--w),.045) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--w),.045) 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 70% 40%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 70% 40%,#000 10%,transparent 75%)}
 .blob{position:absolute;border-radius:50%;filter:blur(100px)}
-.b1{width:520px;height:520px;right:-80px;top:-120px;background:#7C5CF0;opacity:.32;animation:drift 20s ease-in-out infinite}
-.b2{width:380px;height:380px;right:260px;top:300px;background:#FFB38A;opacity:.13;animation:drift 26s ease-in-out infinite reverse}
-.orb{position:absolute;border:1px solid rgba(255,255,255,.08);border-radius:50%;animation:spin 60s linear infinite}
-.orb::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:#A78BFA}
+.b1{width:520px;height:520px;right:-80px;top:-120px;background:var(--vi2);opacity:.32;animation:drift 20s ease-in-out infinite}
+.b2{width:380px;height:380px;right:260px;top:300px;background:var(--pe);opacity:.13;animation:drift 26s ease-in-out infinite reverse}
+.orb{position:absolute;border:1px solid rgba(var(--w),.08);border-radius:50%;animation:spin 60s linear infinite}
+.orb::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--vi)}
 .o1{width:520px;height:520px;right:-40px;top:70px}
 .o2{width:800px;height:800px;right:-180px;top:-70px;animation-duration:110s;animation-direction:reverse}
-.o2::after{background:#FFB38A}
-.pt{position:absolute;width:3px;height:3px;border-radius:50%;background:#C4B5FD;opacity:.55;animation:fl 9s ease-in-out infinite}
+.o2::after{background:var(--pe)}
+.pt{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--vi3);opacity:.55;animation:fl 9s ease-in-out infinite}
 @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(-50px,40px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-28px)}}
@@ -359,108 +415,108 @@ section,footer{scroll-margin-top:72px}
 .in{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
 .hcontent{position:relative;max-width:920px}
 .h1{font-family:'Space Grotesk','Inter',sans-serif;font-size:clamp(42px,7vw,92px);line-height:1.02;letter-spacing:-.03em;font-weight:600;margin:28px 0 0;text-wrap:balance}
-.grad{background:linear-gradient(95deg,#A78BFA 10%,#FFB38A 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad{background:linear-gradient(95deg,var(--vi) 10%,var(--pe) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px;position:relative;margin-top:88px}
-.step{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:14px;border:1px solid rgba(255,255,255,.09);background:rgba(23,23,30,.7);transition:border-color .25s,transform .25s}
-.step:hover{border-color:rgba(167,139,250,.5);transform:translateY(-3px)}
+.step{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:14px;border:1px solid rgba(var(--w),.09);background:rgba(var(--s1r),.7);transition:border-color .25s,transform .25s}
+.step:hover{border-color:rgba(var(--vr),.5);transform:translateY(-3px)}
 .step b{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600}
-.step span{font-size:14px;color:#A1A1AA}
-.step em{font-style:normal;font-size:12px;color:#A78BFA;letter-spacing:.1em}
+.step span{font-size:14px;color:var(--mu)}
+.step em{font-style:normal;font-size:12px;color:var(--vi);letter-spacing:.1em}
 @supports (animation-timeline:view()){.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 30%}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv,.in,.blob,.orb,.pt{animation:none!important}}
-.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px;margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px;margin-top:24px;padding-top:20px;border-top:1px solid rgba(var(--w),.08)}
 .meta div{display:flex;flex-direction:column;gap:4px;font-size:14px}
-.num{font-family:'Space Grotesk',sans-serif;font-size:13px;color:#A78BFA;font-weight:600;letter-spacing:.08em}
+.num{font-family:'Space Grotesk',sans-serif;font-size:13px;color:var(--vi);font-weight:600;letter-spacing:.08em}
 .olist{display:flex;flex-direction:column;gap:16px;margin-top:8px}
-.olist li{display:flex;gap:14px;font-size:15px;color:#D4D4D8;line-height:1.5}
+.olist li{display:flex;gap:14px;font-size:15px;color:var(--tx2);line-height:1.5}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px;margin-top:8px}
-.mm{padding:16px;border-radius:10px;background:#1F1F29;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.mm{padding:16px;border-radius:10px;background:var(--s2);display:flex;flex-direction:column;gap:6px;font-size:14px}
 .mm b{font-weight:600;font-size:15px}
 .bars{display:flex;align-items:flex-end;gap:14px;height:170px;margin-top:20px}
-.bars div{flex:1;border-radius:6px 6px 0 0;border:1px dashed rgba(255,179,138,.55);background:rgba(255,179,138,.07)}
-.baxis{display:flex;gap:14px;margin-top:10px;font-size:12px;color:#A1A1AA}
+.bars div{flex:1;border-radius:6px 6px 0 0;border:1px dashed rgba(var(--pr),.55);background:rgba(var(--pr),.07)}
+.baxis{display:flex;gap:14px;margin-top:10px;font-size:12px;color:var(--mu)}
 .baxis span{flex:1;text-align:center}
 .tbl{overflow-x:auto;margin-top:16px}
-.tr{display:grid;grid-template-columns:1.4fr repeat(4,1fr);min-width:660px;align-items:center;border-bottom:1px solid rgba(255,255,255,.07)}
+.tr{display:grid;grid-template-columns:1.4fr repeat(4,1fr);min-width:660px;align-items:center;border-bottom:1px solid rgba(var(--w),.07)}
 .tr>div{padding:14px 12px;font-size:14px}
-.tr.th>div{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#A1A1AA;font-weight:500}
-.tr.us{background:rgba(167,139,250,.08)}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px dashed #FFB38A}
+.tr.th>div{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);font-weight:500}
+.tr.us{background:rgba(var(--vr),.08)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px dashed var(--pe)}
 .acc{display:flex;flex-direction:column;gap:12px}
-.ah{width:100%;display:flex;align-items:center;gap:16px;min-height:72px;padding:16px 22px;background:#17171E;border:1px solid rgba(255,255,255,.09);border-radius:14px;text-align:left;transition:border-color .2s}
-.ah:hover{border-color:rgba(167,139,250,.5)}
-.ah[aria-expanded=true]{border-color:rgba(167,139,250,.5);border-bottom-left-radius:0;border-bottom-right-radius:0}
+.ah{width:100%;display:flex;align-items:center;gap:16px;min-height:72px;padding:16px 22px;background:var(--s1);border:1px solid rgba(var(--w),.09);border-radius:14px;text-align:left;transition:border-color .2s}
+.ah:hover{border-color:rgba(var(--vr),.5)}
+.ah[aria-expanded=true]{border-color:rgba(var(--vr),.5);border-bottom-left-radius:0;border-bottom-right-radius:0}
 .ah .t{flex:1;font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600}
-.ah .s{font-size:22px;color:#A78BFA;width:24px;text-align:center}
-.ab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:20px;padding:22px;background:#17171E;border:1px solid rgba(167,139,250,.5);border-top:0;border-radius:0 0 14px 14px;font-size:15px;animation:rise .35s ease both}
+.ah .s{font-size:22px;color:var(--vi);width:24px;text-align:center}
+.ab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:20px;padding:22px;background:var(--s1);border:1px solid rgba(var(--vr),.5);border-top:0;border-radius:0 0 14px 14px;font-size:15px;animation:rise .35s ease both}
 .ab div{display:flex;flex-direction:column;gap:6px}
 .pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;margin-top:8px}
-.pr div{padding:16px;border-radius:10px;background:#1F1F29;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.pr div{padding:16px;border-radius:10px;background:var(--s2);display:flex;flex-direction:column;gap:4px;font-size:14px}
 .pr b{font-size:15px;font-weight:600}
 .cmp{display:grid;grid-template-columns:1fr 56px 1fr;gap:16px;align-items:stretch;margin-top:20px}
-.cmp>div.pn{padding:24px;border-radius:12px;background:#1F1F29;display:flex;flex-direction:column;gap:10px}
-.arw{display:flex;align-items:center;justify-content:center;color:#A78BFA}
-.why{margin-top:16px;padding:20px 24px;border-radius:12px;border:1px solid rgba(167,139,250,.35);background:rgba(167,139,250,.07);font-size:15px}
+.cmp>div.pn{padding:24px;border-radius:12px;background:var(--s2);display:flex;flex-direction:column;gap:10px}
+.arw{display:flex;align-items:center;justify-content:center;color:var(--vi)}
+.why{margin-top:16px;padding:20px 24px;border-radius:12px;border:1px solid rgba(var(--vr),.35);background:rgba(var(--vr),.07);font-size:15px}
 .tree{display:flex;flex-direction:column;align-items:center;gap:20px;margin-top:20px}
-.nd{padding:10px 16px;border-radius:8px;background:#1F1F29;border:1px solid rgba(255,255,255,.1);font-size:13px;text-align:center}
-.nd.r{background:#A78BFA;color:#101014;font-weight:600;border-color:#A78BFA}
+.nd{padding:10px 16px;border-radius:8px;background:var(--s2);border:1px solid rgba(var(--w),.1);font-size:13px;text-align:center}
+.nd.r{background:var(--vi);color:var(--bg);font-weight:600;border-color:var(--vi)}
 .trow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}
 .tcol{display:flex;flex-direction:column;gap:8px;align-items:stretch}
-.tcol .nd.l2{border-color:rgba(167,139,250,.5)}
+.tcol .nd.l2{border-color:rgba(var(--vr),.5)}
 .flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}
 .flow .nd{min-height:44px;display:flex;align-items:center}
-.flow .nd.g{border-color:#FFB38A}
+.flow .nd.g{border-color:var(--pe)}
 .sw3{display:flex;align-items:center;gap:6px;margin-top:8px}
-.swatch{flex:1;height:64px;border-radius:8px;border:1px solid rgba(255,255,255,.12);display:flex;align-items:flex-end;padding:6px 8px;font-size:11px;font-weight:500}
-.sw{position:relative;width:48px;height:28px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:#2A2A35;padding:0;transition:background .2s}
-.sw i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#F5F5F7;transition:transform .2s}
-.sw[aria-checked=true]{background:#A78BFA;border-color:#A78BFA}
-.sw[aria-checked=true] i{transform:translateX(20px);background:#101014}
-.inp{width:100%;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:#101014;color:#F5F5F7;font-size:15px;font-family:inherit}
-.inp:focus{outline:none;border-color:#A78BFA;box-shadow:0 0 0 3px rgba(167,139,250,.25)}
-.ui{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:12px;background:#101014;border:1px solid rgba(255,255,255,.08);min-height:220px}
-.ln{height:8px;border-radius:4px;background:#2E2E3A}
+.swatch{flex:1;height:64px;border-radius:8px;border:1px solid rgba(var(--w),.12);display:flex;align-items:flex-end;padding:6px 8px;font-size:11px;font-weight:500}
+.sw{position:relative;width:48px;height:28px;border-radius:999px;border:1px solid rgba(var(--w),.2);background:var(--s3);padding:0;transition:background .2s}
+.sw i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--tx);transition:transform .2s}
+.sw[aria-checked=true]{background:var(--vi);border-color:var(--vi)}
+.sw[aria-checked=true] i{transform:translateX(20px);background:var(--bg)}
+.inp{width:100%;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(var(--w),.18);background:var(--bg);color:var(--tx);font-size:15px;font-family:inherit}
+.inp:focus{outline:none;border-color:var(--vi);box-shadow:0 0 0 3px rgba(var(--vr),.25)}
+.ui{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:12px;background:var(--bg);border:1px solid rgba(var(--w),.08);min-height:220px}
+.ln{height:8px;border-radius:4px;background:var(--s3)}
 .dec{display:flex;flex-direction:column;gap:14px;margin-top:8px}
-.dec li{display:flex;gap:14px;padding:16px;border-radius:10px;background:#1F1F29;font-size:14px;line-height:1.5}
+.dec li{display:flex;gap:14px;padding:16px;border-radius:10px;background:var(--s2);font-size:14px;line-height:1.5}
 .dec b{display:block;font-size:15px;margin-bottom:2px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:40px;padding:6px;border-radius:14px;background:#17171E;border:1px solid rgba(255,255,255,.09);width:fit-content;max-width:100%}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:40px;padding:6px;border-radius:14px;background:var(--s1);border:1px solid rgba(var(--w),.09);width:fit-content;max-width:100%}
 .tabs .pill{text-align:center}
 .panel{margin-top:24px;animation:rise .45s ease both}
-.slot{width:100%;border-radius:12px;border:1px dashed rgba(255,179,138,.45);background:rgba(255,179,138,.05);display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;color:#FFB38A;padding:16px}
-.cap{margin-top:12px;font-size:14px;color:#A1A1AA}
-.cap b{color:#F5F5F7;font-weight:600}
+.slot{width:100%;border-radius:12px;border:1px dashed rgba(var(--pr),.45);background:rgba(var(--pr),.05);display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;color:var(--pe);padding:16px}
+.cap{margin-top:12px;font-size:14px;color:var(--mu)}
+.cap b{color:var(--tx);font-weight:600}
 .wfr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:20px}
-.wfb{border-radius:12px;background:#101014;border:1px solid rgba(255,255,255,.09);padding:16px;display:flex;flex-direction:column;gap:12px;min-height:300px}
-.wfb .bar{height:22px;border-radius:5px;background:#2A2A35}
-.wfb .hr{height:90px;border-radius:8px;background:#2A2A35}
+.wfb{border-radius:12px;background:var(--bg);border:1px solid rgba(var(--w),.09);padding:16px;display:flex;flex-direction:column;gap:12px;min-height:300px}
+.wfb .bar{height:22px;border-radius:5px;background:var(--s3)}
+.wfb .hr{height:90px;border-radius:8px;background:var(--s3)}
 .wfb .cs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.wfb .cs div{height:70px;border-radius:8px;background:#222230}
-.hf .bar{background:#1F1F29}
-.hf .hr{background:linear-gradient(120deg,#7C5CF0,#FFB38A)}
-.hf .cs div{background:#1F1F29;border:1px solid rgba(167,139,250,.35)}
-.phone{width:272px;height:540px;border-radius:34px;border:8px solid #2A2A35;background:#101014;display:flex;flex-direction:column;padding:26px 18px 18px;gap:14px;flex:none}
+.wfb .cs div{height:70px;border-radius:8px;background:var(--s3)}
+.hf .bar{background:var(--s2)}
+.hf .hr{background:linear-gradient(120deg,var(--vi2),var(--pe))}
+.hf .cs div{background:var(--s2);border:1px solid rgba(var(--vr),.35)}
+.phone{width:272px;height:540px;border-radius:34px;border:8px solid var(--s3);background:var(--bg);display:flex;flex-direction:column;padding:26px 18px 18px;gap:14px;flex:none}
 .phone .scr{flex:1;display:flex;flex-direction:column;gap:12px;animation:rise .35s ease both}
-.row{display:flex;gap:10px;align-items:center;padding:12px;border-radius:10px;background:#1F1F29}
-.av{width:30px;height:30px;border-radius:8px;background:#2E2E3A;flex:none}
+.row{display:flex;gap:10px;align-items:center;padding:12px;border-radius:10px;background:var(--s2)}
+.av{width:30px;height:30px;border-radius:8px;background:var(--s3);flex:none}
 .tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px;position:relative}
-.tli{padding-top:28px;position:relative;border-top:1px solid rgba(255,255,255,.14)}
-.tli::before{content:"";position:absolute;left:0;top:-6px;width:11px;height:11px;border-radius:50%;background:#A78BFA;box-shadow:0 0 0 4px #101014}
-.mc{display:flex;flex-direction:column;gap:6px;padding:24px;border-radius:14px;background:#17171E;border:1px solid rgba(255,255,255,.09);transition:border-color .25s,transform .25s}
-.mc:hover{border-color:rgba(167,139,250,.5);transform:translateY(-3px)}
+.tli{padding-top:28px;position:relative;border-top:1px solid rgba(var(--w),.14)}
+.tli::before{content:"";position:absolute;left:0;top:-6px;width:11px;height:11px;border-radius:50%;background:var(--vi);box-shadow:0 0 0 4px var(--bg)}
+.mc{display:flex;flex-direction:column;gap:6px;padding:24px;border-radius:14px;background:var(--s1);border:1px solid rgba(var(--w),.09);transition:border-color .25s,transform .25s}
+.mc:hover{border-color:rgba(var(--vr),.5);transform:translateY(-3px)}
 .mv{font-family:'Space Grotesk',sans-serif;font-size:48px;font-weight:600;letter-spacing:-.02em;line-height:1}
-.ba{display:flex;flex-direction:column;gap:6px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.ba{display:flex;flex-direction:column;gap:6px;padding:16px 0;border-bottom:1px solid rgba(var(--w),.07)}
 .bab{display:flex;align-items:center;gap:12px;font-size:14px}
-.bab .t{flex:1;height:10px;border-radius:5px;background:#2A2A35;overflow:hidden}
-.bab .t i{display:block;height:100%;border-radius:5px;border:1px dashed rgba(255,179,138,.6);background:rgba(255,179,138,.12)}
-.bab .t i.n{background:rgba(167,139,250,.35);border-color:rgba(167,139,250,.7)}
-.bab span{width:56px;color:#A1A1AA;font-size:12px}
-.quote{font-size:17px;line-height:1.55;color:#E4E4E7}
+.bab .t{flex:1;height:10px;border-radius:5px;background:var(--s3);overflow:hidden}
+.bab .t i{display:block;height:100%;border-radius:5px;border:1px dashed rgba(var(--pr),.6);background:rgba(var(--pr),.12)}
+.bab .t i.n{background:rgba(var(--vr),.35);border-color:rgba(var(--vr),.7)}
+.bab span{width:56px;color:var(--mu);font-size:12px}
+.quote{font-size:17px;line-height:1.55;color:var(--tx2)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:20px}
-.bl{display:flex;flex-direction:column;gap:14px;margin-top:6px;font-size:15px;color:#D4D4D8}
+.bl{display:flex;flex-direction:column;gap:14px;margin-top:6px;font-size:15px;color:var(--tx2)}
 .bl li{padding-left:18px;position:relative}
-.bl li::before{content:"";position:absolute;left:0;top:10px;width:7px;height:2px;background:#A78BFA}
+.bl li::before{content:"";position:absolute;left:0;top:10px;width:7px;height:2px;background:var(--vi)}
 .pc{padding:0;overflow:hidden;display:flex;flex-direction:column}
-.pimg{overflow:hidden;border-bottom:1px solid rgba(255,255,255,.09)}
+.pimg{overflow:hidden;border-bottom:1px solid rgba(var(--w),.09)}
 .pimg .slot,.pimg img{border-radius:0;border:0;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .pc:hover .pimg .slot,.pc:hover .pimg img{transform:scale(1.05)}
 .pb{padding:26px;display:flex;flex-direction:column;gap:12px;flex:1}
@@ -468,15 +524,15 @@ section,footer{scroll-margin-top:72px}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
 .split{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:start}
 .skg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px;margin-top:8px}
-.skg>div{padding:18px;border-radius:12px;background:#17171E;border:1px solid rgba(255,255,255,.09);display:flex;flex-direction:column;gap:12px}
+.skg>div{padding:18px;border-radius:12px;background:var(--s1);border:1px solid rgba(var(--w),.09);display:flex;flex-direction:column;gap:12px}
 .ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;margin-top:48px}
-.cx{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:#17171E;transition:border-color .25s}
-.cx:hover{border-color:rgba(167,139,250,.5)}
-.foot{border-top:1px solid rgba(255,255,255,.08);padding:36px 0;font-size:14px;color:#A1A1AA}
+.cx{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:12px;border:1px solid rgba(var(--w),.09);background:var(--s1);transition:border-color .25s}
+.cx:hover{border-color:rgba(var(--vr),.5)}
+.foot{border-top:1px solid rgba(var(--w),.08);padding:36px 0;font-size:14px;color:var(--mu)}
 .fin{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
 .fl{display:flex;flex-wrap:wrap;gap:6px 20px}
 .fl a{padding:6px 0;transition:color .2s}
-.fl a:hover{color:#F5F5F7}
+.fl a:hover{color:var(--tx)}
 .skip{position:absolute;left:-999px;top:8px}
 .skip:focus{left:8px;z-index:100}
 @media (max-width:900px){
@@ -491,6 +547,214 @@ section,footer{scroll-margin-top:72px}
 .steps{margin-top:56px}
 .o1,.o2{opacity:.5}
 }
+/* ===== Case studies (cs-) ===== */
+.cs-sec{padding:32px 0 0}
+.cs-sec .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.cs-cap{font-size:13px;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;color:var(--c);font-weight:500}
+.cs-hero{padding:64px 32px 32px}
+.cs-h1{font-family:'Space Grotesk','Inter',sans-serif;font-size:clamp(40px,5vw,64px);line-height:1.1;letter-spacing:-.02em;font-weight:600;color:var(--h);margin-top:16px}
+.cs-hero p{max-width:640px;margin-top:20px;color:var(--b)}
+.cs-jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.cs-jump a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--ln);color:var(--h);font-weight:500}
+.cs-jump a:hover{border-color:var(--vi);color:var(--vi3)}
+.cs-jump b{font:600 13px 'Space Grotesk',sans-serif;color:var(--vi);letter-spacing:.1em}
+.cs-legend{display:inline-flex;align-items:center;gap:10px;margin-top:24px;font-size:14px;color:var(--c)}
+.cs-legend i{width:28px;height:14px;border-radius:4px;border:1.5px dashed var(--ln2);display:block}
+.cs-item{padding:96px 0;border-top:1px solid var(--ln);scroll-margin-top:60px}
+.cs-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:80px;align-items:start;max-width:1200px;margin:0 auto;padding:0 32px}
+.cs-rail{position:sticky;top:104px}
+.cs-no{font:700 clamp(64px,8vw,112px)/1 'Space Grotesk',sans-serif;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px var(--ln2)}
+.cs-rail h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,3.2vw,42px);line-height:1.1;letter-spacing:-.02em;font-weight:600;color:var(--h);margin-top:16px}
+.cs-one{margin-top:16px;color:var(--b)}
+.cs-meta{margin:28px 0 0;border-top:1px solid var(--ln)}
+.cs-meta div{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.cs-meta dt{color:var(--c)}.cs-meta dd{color:var(--h);margin:0}
+.cs-main{display:flex;flex-direction:column;gap:56px;min-width:0}
+.cs-blk h3{font:600 13px 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--vi);margin-bottom:14px}
+.cs-blk p{max-width:640px;color:var(--b)}
+.cs-blk p+p{margin-top:12px}
+.cs-lead+p{font-size:18px;line-height:1.65;margin-top:20px}
+.cs-lead.xl{font-size:clamp(28px,3vw,40px)!important;line-height:1.2;letter-spacing:-.02em;max-width:680px}
+.cs-lead{font-family:'Space Grotesk','Inter',sans-serif;font-size:clamp(22px,2.2vw,28px)!important;line-height:1.3;letter-spacing:-.015em;font-weight:600;color:var(--h)!important;max-width:640px;text-wrap:balance}
+.cs-todo{border:1.5px dashed var(--ln2);border-radius:14px;padding:16px 20px;color:var(--c);font-size:15px;max-width:640px;margin-top:12px}
+.cs-todo b{color:var(--vi);font-weight:600}
+.cs-pr{display:grid;position:relative;margin:0;padding:0 0 0 36px;max-width:680px;list-style:none}
+.cs-pr::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--ln)}
+.cs-ps{position:relative;padding:0 0 28px;list-style:none}
+.cs-ps:last-child{padding-bottom:0}
+.cs-ps::before{content:"";position:absolute;left:-36px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--vi)}
+.cs-ps.done::before{background:var(--vi)}
+.cs-ps h4{font:600 18px 'Space Grotesk',sans-serif;color:var(--h)}
+.cs-ps p{margin-top:6px;font-size:15px;color:var(--b)}
+.cs-ps .cs-todo{margin-top:8px}
+.cs-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:none;margin-top:20px}
+.cs-slot{aspect-ratio:16/10;border-radius:16px;border:1.5px dashed var(--ln2);display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:var(--c);font-size:14px;background:var(--surf)}
+.cs-slot.w{grid-column:span 2}
+.cs-out{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.cs-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;background:var(--bt);color:var(--btx);border:1px solid var(--bt)}
+.cs-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px var(--glow)}
+@media (max-width:900px){.cs-grid{grid-template-columns:1fr;gap:40px}.cs-rail{position:static}.cs-shots{grid-template-columns:1fr}.cs-slot.w{grid-column:auto}}
+.cs-more{margin-top:-24px}
+.cs-more>summary{list-style:none;cursor:pointer;background:transparent;color:var(--h);border-color:var(--ln2);width:max-content}
+.cs-more>summary::-webkit-details-marker{display:none}
+.cs-more>summary:hover{border-color:var(--vi);color:var(--vi3)}
+.cs-close,.cs-more[open] .cs-open{display:none}
+.cs-more[open] .cs-close{display:inline}
+.cs-more>summary::after{content:"↓";margin-left:6px}
+.cs-more[open]>summary::after{content:"↑"}
+.cs-morebody{display:flex;flex-direction:column;gap:56px;margin-top:40px}
+.cs-wfs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px;max-width:680px}
+.cs-fig{margin:0}.cs-fig a{display:block}.cs-fig a:hover img{border-color:var(--vi)}
+.cs-fig img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--ln)}
+.cs-fig figcaption{margin-top:6px;font-size:12px;color:var(--c);line-height:1.45}
+
+.cs-hfs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px;max-width:680px}
+
+.cs-lbx{position:absolute;opacity:0;pointer-events:none;width:0;height:0}
+.cs-lbt{display:block;cursor:zoom-in}
+.cs-lbt:hover img{border-color:var(--vi)}
+.cs-lbo{display:none;position:fixed;inset:0;z-index:200;background:rgba(8,8,12,.88);align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:32px}
+.cs-lbb{position:absolute;inset:0;cursor:zoom-out}
+.cs-lbo img,.cs-lbo span{position:relative}
+.cs-lbo img{cursor:default;max-width:min(1400px,94vw);max-height:84vh;width:auto;height:auto;border-radius:12px;border:0}
+.cs-lbo span{color:#C9C9D1;font-size:13px}
+.cs-lbx:checked~.cs-lbo{display:flex}
+.rv:has(.cs-lbx:checked){animation:none!important;transform:none!important;opacity:1!important}
+.cs-sts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.cs-st{border:1px solid var(--ln);border-radius:12px;padding:16px;background:var(--surf)}
+.cs-st b{display:block;font-family:var(--h);font-size:clamp(30px,3vw,40px);line-height:1;color:var(--h)}
+.cs-st span{display:block;margin-top:8px;font-size:13px;line-height:1.4;color:var(--c)}
+.cs-dec{margin:16px 0 24px;padding-left:20px;max-width:640px;list-style:disc}
+.cs-dec li{margin-top:10px;font-size:16px;line-height:1.6;color:var(--c)}
+.cs-dec b{color:var(--h);font-weight:600}
+/* ===== Option C: split hero, toolbox ticker, contact (prefixed z-) ===== */
+@property --zx{syntax:'<length-percentage>';inherits:true;initial-value:-999px}
+@property --zy{syntax:'<length-percentage>';inherits:true;initial-value:-999px}
+.zs{--h:var(--tx);--b:var(--tx2);--c:var(--mu);--ln:rgba(var(--w),.12);--ln2:rgba(var(--w),.3);--surf:var(--s1);--surf2:var(--s2);--bt:var(--vi);--bth:var(--vih);--btx:var(--bg);--glow:rgba(124,92,240,.3);--spot:rgba(167,139,250,.16);--shn:#FFFFFF}
+:root[data-theme=light] .zs{--glow:rgba(124,92,240,.18);--spot:rgba(109,74,224,.11);--shn:#B9A5FF;--ln:rgba(var(--w),.14)}
+.z-cap{font-size:13px;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;color:var(--c);font-weight:500}
+.z-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 28px;border-radius:10px;background:var(--bt);color:var(--btx);font-weight:600;font-size:16px;transition:background .2s,transform .2s}
+.z-btn:hover{background:var(--bth);transform:translateY(-2px)}
+.z-tl{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--h);font-weight:500;border-bottom:1px solid var(--ln2)}
+.z-tl:hover{color:var(--vi3);border-color:var(--vi)}
+/* hero */
+.z-hero{position:relative;overflow:hidden;min-height:780px;display:flex;flex-direction:column;background:var(--bg);--zx:20%;--zy:62%;animation:zsweep 16s ease-in-out infinite}
+.z-hero.z-live,.z-hero[data-pin=build]{animation:none}
+@keyframes zsweep{0%,100%{--zx:18%;--zy:60%}25%{--zx:52%;--zy:38%}50%{--zx:80%;--zy:58%}75%{--zx:44%;--zy:74%}}
+.z-layer{position:absolute;inset:0}
+.z-design{background:var(--bg)}
+.z-gridl{position:absolute;inset:0;background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 70% 80% at 30% 45%,#000 5%,transparent 70%);mask-image:radial-gradient(ellipse 70% 80% at 30% 45%,#000 5%,transparent 70%);opacity:.6}
+.z-glow{position:absolute;right:-160px;top:-100px;width:680px;height:680px;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent)}
+.z-build{background:#0A0A0F;color:#C9C9D1;z-index:2;pointer-events:none;-webkit-mask-image:radial-gradient(circle 240px at var(--zx) var(--zy),#000 0,#000 64%,transparent 100%);mask-image:radial-gradient(circle 240px at var(--zx) var(--zy),#000 0,#000 64%,transparent 100%)}
+.z-hero[data-pin=build] .z-build{-webkit-mask-image:none;mask-image:none}
+.z-gridl2{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px);background-size:100% 30px}
+.z-pad{position:relative;width:100%;padding-top:112px}
+.z-code{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:17px;line-height:1.75;white-space:pre;margin:0;color:#C9C9D1}
+.z-tab{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;color:#A1A1AA;border-bottom:2px solid #A78BFA;padding:4px 0;margin-bottom:24px}
+.z-row{display:block;white-space:pre}
+.z-ln{display:inline-block;width:32px;color:#5E5E70;user-select:none}
+.z-tg{color:#C4B5FD}.z-at{color:#FFB38A}.z-st{color:#7DD3A8}.z-tx{color:#F5F5F7}
+.z-lens{position:absolute;left:var(--zx);top:var(--zy);width:480px;height:480px;margin:-240px 0 0 -240px;border-radius:50%;border:1px solid rgba(167,139,250,.6);z-index:3;pointer-events:none}
+.z-lens::after{content:"</> build";position:absolute;left:50%;top:-12px;transform:translateX(-50%);padding:2px 10px;border-radius:999px;background:#A78BFA;color:#101014;font:500 12px 'JetBrains Mono',monospace;white-space:nowrap}
+.z-hero[data-pin=build] .z-lens{display:none}
+.z-content{position:relative;z-index:1;max-width:1000px}
+.z-name{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;line-height:1.3;color:var(--h)}
+.z-role{font-size:15px;color:var(--c);margin-top:4px}
+.z-sel{position:relative;display:block;margin:32px 0 0;padding:8px 0}
+.z-sel::before{content:"";position:absolute;inset:0;border:1px solid var(--vi);pointer-events:none}
+.z-sel i{position:absolute;width:9px;height:9px;background:var(--bg);border:1px solid var(--vi);display:block}
+.z-sel i:nth-of-type(1){left:-5px;top:-5px}.z-sel i:nth-of-type(2){right:-5px;top:-5px}.z-sel i:nth-of-type(3){left:-5px;bottom:-5px}.z-sel i:nth-of-type(4){right:-5px;bottom:-5px}
+.z-stag{position:absolute;left:-1px;top:calc(100% + 6px);padding:2px 10px;background:var(--vi);color:var(--btx);font:500 12px/1.6 'Inter',sans-serif;white-space:nowrap}
+.z-h1{font-family:'Space Grotesk','Inter',sans-serif;font-size:clamp(44px,6.2vw,84px);line-height:1.04;letter-spacing:-.03em;font-weight:600;color:var(--h);padding:0 4px}
+.z-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.z-w>span{display:inline-block;transform:translateY(112%);animation:zup .9s cubic-bezier(.2,.8,.2,1) forwards}
+.z-hl{color:var(--vi)}
+.z-lead{font-size:20px;line-height:1.55;color:var(--b);margin-top:56px;max-width:560px;text-wrap:pretty}
+.z-actions{display:flex;flex-wrap:wrap;align-items:center;gap:32px;margin-top:32px}
+.z-fu{opacity:0;animation:zfu .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes zup{to{transform:none}}
+@keyframes zfu{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.z-ctrl{position:relative;z-index:4;margin-top:auto;padding-bottom:28px;width:100%}
+.z-ctrlin{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid var(--ln);padding-top:8px;font-size:14px}
+.z-hint{display:flex;align-items:center;gap:10px;color:var(--c)}
+.z-sv{display:flex;align-items:center;gap:8px;color:var(--b)}
+.z-hero[data-pin=build] .z-ctrlin{border-color:rgba(255,255,255,.18)}
+.z-hero[data-pin=build] .z-hint,.z-hero[data-pin=build] .z-sv{color:#C9C9D1}
+.z-tt{position:relative;width:56px;height:44px;padding:0;border:0;background:none;cursor:pointer;flex:none}
+.z-trk{position:absolute;left:0;right:0;top:6px;height:32px;border-radius:999px;border:1px solid var(--vi);background:var(--vi)}
+.z-knob{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--h);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.z-tt[aria-checked=true] .z-knob{transform:translateX(24px)}
+.z-sh{display:flex;flex-direction:column;gap:16px;margin-bottom:64px;max-width:720px}
+.z-h2{font-family:'Space Grotesk','Inter',sans-serif;font-size:clamp(32px,3.6vw,40px);line-height:1.15;letter-spacing:-.02em;font-weight:600;color:var(--h);text-wrap:balance;margin:0}
+.z-list{position:relative;border-top:1px solid var(--ln);margin-bottom:24px}
+.z-lrow{display:grid;grid-template-columns:56px minmax(0,1fr) 280px 40px;gap:24px;align-items:center;padding:36px 0;border-bottom:1px solid var(--ln);color:var(--h);transition:opacity .35s}
+.z-list:hover .z-lrow{opacity:.4}
+.z-list .z-lrow:hover,.z-list .z-lrow:focus-visible{opacity:1}
+.z-n{font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.12em;color:var(--vi);font-weight:600}
+.z-ttl{display:block;font-family:'Space Grotesk','Inter',sans-serif;font-size:clamp(28px,3.4vw,44px);line-height:1.1;letter-spacing:-.02em;font-weight:600}
+.z-lrow:hover .z-ttl{color:var(--vi)}
+.z-sub{display:block;margin-top:8px;font-size:15px;color:var(--c)}
+.z-stk{font-size:15px;color:var(--b)}
+.z-arr{font-size:24px;color:var(--c);justify-self:end;transition:transform .3s,color .3s}
+.z-lrow:hover .z-arr{transform:translate(4px,-4px);color:var(--vi)}
+.z-pv{display:block;position:absolute;left:var(--px,58%);top:var(--py,50%);width:380px;transform:translate(32px,-50%) scale(.96);opacity:0;pointer-events:none;z-index:6;border-radius:14px;border:1px solid var(--ln);background:var(--surf);box-shadow:0 32px 80px rgba(0,0,0,.35);overflow:hidden;transition:opacity .25s,transform .25s}
+.z-lrow:hover .z-pv,.z-lrow:focus-visible .z-pv{opacity:1;transform:translate(32px,-50%) scale(1)}
+.z-pc{display:block;padding:16px 20px 20px;font-size:14px;line-height:1.5;color:var(--b)}
+.z-pc b{display:block;font-family:'Space Grotesk',sans-serif;font-size:16px;color:var(--h);margin-bottom:4px}
+@media (max-width:900px){.z-lrow{grid-template-columns:40px minmax(0,1fr) 32px}.z-stk{display:none}.z-pv{display:none}}
+/* toolbox */
+.z-chip{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--ln);font-size:14px;color:var(--b);white-space:nowrap}
+.z-sub2{margin:0 0 24px}
+.split>*{min-width:0}
+.z-ticker{min-width:0;max-width:100%;display:flex;flex-direction:column;gap:12px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.z-track{display:flex;gap:12px;width:max-content;animation:zscrollx 48s linear infinite}
+.z-track.z-rev{animation-direction:reverse;animation-duration:56s}
+.z-ticker:hover .z-track{animation-play-state:paused}
+.z-track .z-chip{min-height:44px;padding:0 20px;font-size:16px;background:var(--surf)}
+@keyframes zscrollx{to{transform:translateX(calc(-50% - 6px))}}
+.z-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* contact */
+.z-contact{position:relative;overflow:hidden;text-align:center;padding:128px 0 0}
+.z-aurora{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.z-aurora i{position:absolute;border-radius:50%;filter:blur(90px);display:block;opacity:.5}
+.z-aurora i:nth-child(1){width:560px;height:560px;left:12%;top:-120px;background:#7C5CF0;animation:zdrift 20s ease-in-out infinite}
+.z-aurora i:nth-child(2){width:460px;height:460px;right:10%;top:40px;background:#A78BFA;opacity:.35;animation:zdrift 26s ease-in-out infinite reverse}
+.z-aurora i:nth-child(3){width:340px;height:340px;left:42%;top:220px;background:#FFB38A;opacity:.18;animation:zdrift 32s ease-in-out infinite}
+:root[data-theme=light] .z-aurora i{opacity:.28}
+:root[data-theme=light] .z-aurora i:nth-child(2){opacity:.2}
+:root[data-theme=light] .z-aurora i:nth-child(3){opacity:.16}
+@keyframes zdrift{0%,100%{transform:translate(0,0)}50%{transform:translate(-60px,40px)}}
+.z-cin{position:relative}
+.z-ch{font-family:'Space Grotesk','Inter',sans-serif;font-size:clamp(40px,6vw,76px);line-height:1.05;letter-spacing:-.03em;font-weight:600;color:var(--h);max-width:940px;margin:20px auto 0;text-wrap:balance}
+.z-shine{background:linear-gradient(110deg,var(--vi) 38%,var(--shn) 50%,var(--vi) 62%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:zshine 4.5s linear infinite}
+@keyframes zshine{from{background-position:150% 0}to{background-position:-50% 0}}
+.z-cp{margin:24px auto 0;max-width:540px;font-size:20px;color:var(--b)}
+.z-cta{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 24px;margin-top:24px}
+.z-magw{display:inline-block;padding:20px}
+.z-mag{transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .35s}
+.z-cpy{background:none;border:0;border-bottom:1px solid var(--ln2);padding:0;font:500 16px 'Inter',sans-serif;color:var(--h);cursor:pointer;min-height:44px}
+.z-cpy:hover{color:var(--vi3);border-color:var(--vi)}
+.z-cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:56px;text-align:left}
+.z-sp{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;background:var(--surf);border:1px solid var(--ln);padding:32px}
+.z-sp::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(380px circle at var(--x,50%) var(--y,0%),var(--spot),transparent 70%);opacity:0}
+.z-sp::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(240px circle at var(--x,50%) var(--y,0%),var(--vi),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;opacity:0;pointer-events:none}
+.z-sp:hover::before{opacity:1}.z-sp:hover::after{opacity:.9}
+.z-cc{display:flex;flex-direction:column;gap:8px;padding:28px;color:var(--h)}
+.z-cc .z-k{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--c);font-weight:500;display:flex;justify-content:space-between;align-items:center}
+.z-cc .z-v{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:500;overflow-wrap:anywhere}
+.z-cc .z-ar{transition:transform .3s,color .3s;font-size:18px}
+.z-cc:hover .z-ar{transform:translate(3px,-3px);color:var(--vi)}
+.z-big{position:relative;margin-top:96px;overflow:hidden;white-space:nowrap;padding-bottom:16px}
+.z-big .z-track{animation-duration:60s;gap:48px}
+.z-big span{font-family:'Space Grotesk',sans-serif;font-size:clamp(72px,12vw,168px);line-height:1.05;font-weight:700;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.5px var(--ln2)}
+.z-big b{font-size:clamp(40px,6vw,80px);color:var(--vi);font-weight:400;align-self:center}
+@media (prefers-reduced-motion:reduce){
+.z-hero{animation:none;--zx:74%;--zy:46%}
+.z-track,.z-shine,.z-aurora i{animation:none!important}
+.z-shine{color:var(--vi);-webkit-text-fill-color:currentColor}
+.z-w>span,.z-fu{animation:none!important;transform:none!important;opacity:1!important}
+}
+@media (max-width:900px){.z-hero{min-height:0}.z-pad{padding-top:72px}.z-code{font-size:13px}.z-cgrid{grid-template-columns:1fr}.z-contact{padding-top:80px}}
 </style>
 </helmet>
 
@@ -504,7 +768,7 @@ section,footer{scroll-margin-top:72px}
         <a class="nl" href="{{ n.href }}" aria-current="{{ n.cur }}">{{ n.label }}</a>
       </sc-for>
     </nav>
-    <div style="display:flex;gap:10px"><a class="btn btn-s btn-sm hide-m" href="Novshita_Resume.pdf" target="_blank" rel="noopener">Resume</a><a class="btn btn-p btn-sm hide-m" href="#contact">Let's Connect</a></div>
+    <div style="display:flex;gap:10px;align-items:center"><button class="tgl" aria-label="{{ themeLabel }}" sc-camel-on-click="{{ toggleTheme }}"><sc-if value="{{ isDark }}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></sc-if><sc-if value="{{ isLight }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></sc-if></button><a class="btn btn-s btn-sm hide-m" href="Novshita_Resume.pdf" target="_blank" rel="noopener">Resume</a><a class="btn btn-p btn-sm hide-m" href="#contact">Let's Connect</a></div>
     <button class="burger" aria-label="Menu" aria-expanded="{{ menu }}" sc-camel-on-click="{{ toggleMenu }}"><span></span><span></span><span></span></button>
   </div>
   <sc-if value="{{ menu }}" hint-placeholder-val="{{ false }}">
@@ -517,537 +781,121 @@ section,footer{scroll-margin-top:72px}
 </header>
 
 <main>
-<section id="home" class="hero">
-  <div class="hbg" aria-hidden="true">
-    <div class="gridl"></div>
-    <div class="blob b1"></div><div class="blob b2"></div>
-    <div class="orb o2"></div><div class="orb o1"></div>
-    <i class="pt" style="left:8%;top:22%;animation-delay:-1s"></i>
-    <i class="pt" style="left:18%;top:68%;animation-delay:-4s;animation-duration:11s"></i>
-    <i class="pt" style="left:31%;top:14%;animation-delay:-6s"></i>
-    <i class="pt" style="left:44%;top:78%;animation-delay:-2s;animation-duration:12s"></i>
-    <i class="pt" style="left:53%;top:30%;animation-delay:-7s"></i>
-    <i class="pt" style="left:62%;top:60%;animation-delay:-3s;animation-duration:10s"></i>
-    <i class="pt" style="left:71%;top:18%;animation-delay:-5s"></i>
-    <i class="pt" style="left:79%;top:74%;animation-delay:-8s;animation-duration:13s"></i>
-    <i class="pt" style="left:87%;top:40%;animation-delay:-2s"></i>
-    <i class="pt" style="left:93%;top:12%;animation-delay:-6s;animation-duration:11s"></i>
-    <i class="pt" style="left:25%;top:44%;animation-delay:-9s"></i>
-    <i class="pt" style="left:67%;top:88%;animation-delay:-1s;animation-duration:12s"></i>
+<section id="home" class="zs z-hero" data-pin="{{ pin }}" sc-camel-on-mouse-move="{{ heroMove }}" sc-camel-on-mouse-leave="{{ heroLeave }}">
+  <div class="z-layer z-design" aria-hidden="true"><div class="z-gridl"></div><div class="z-glow"></div></div>
+  <div class="wrap z-pad" style="position:relative;z-index:1">
+    <div class="z-content">
+      <div class="z-fu"><p class="z-name">Novshita A</p>
+      <p class="z-role">AI Engineer · Full-Stack Developer · UI/UX Designer</p></div>
+      <div class="z-sel">
+        <i></i><i></i><i></i><i></i>
+        <h1 class="z-h1">
+          <span class="z-w"><span style="animation-delay:.15s">I</span></span>
+          <span class="z-w"><span style="animation-delay:.22s">research</span></span>
+          <span class="z-w"><span style="animation-delay:.3s">the</span></span>
+          <span class="z-w"><span style="animation-delay:.38s">problem,</span></span>
+          <span class="z-w"><span style="animation-delay:.48s">design</span></span>
+          <span class="z-w"><span style="animation-delay:.56s">the</span></span>
+          <span class="z-w"><span style="animation-delay:.64s">solution,</span></span>
+          <span class="z-w"><span style="animation-delay:.74s">and</span></span>
+          <span class="z-hl"><span class="z-w"><span style="animation-delay:.86s">build</span></span>
+          <span class="z-w"><span style="animation-delay:.94s">it</span></span>
+          <span class="z-w"><span style="animation-delay:1.02s">myself.</span></span></span>
+        </h1>
+        <span class="z-stag z-fu" style="animation-delay:1.3s" aria-hidden="true">Heading · Space Grotesk 600 · 84 / 88</span>
+      </div>
+      <p class="z-lead z-fu" style="animation-delay:1.2s">B.E. in AI and Data Science. AI intern at STG Labs. Open to full-time roles in UI/UX design and full-stack development.</p>
+      <div class="z-actions z-fu" style="animation-delay:1.35s">
+        <a class="z-btn" href="#research">View my work
+          <svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></a>
+        <a class="z-tl" href="#contact">Get in touch</a>
+      </div>
+    </div>
   </div>
-  <div class="wrap" style="position:relative;width:100%">
-    <div class="hcontent">
-      <div class="eyebrow in"><i></i><span>Novshita A</span><b>/ AI Engineer, Full-Stack Developer &amp; UI/UX Designer</b></div>
-      <h1 class="h1 in" style="animation-delay:.1s">I start with the user's problem, research it properly, then <span class="grad">design and build the solution myself.</span></h1>
-      <p class="lede in" style="animation-delay:.2s;font-size:20px;max-width:620px">That way the design is something I can build, and the code is something people can use.</p>
-      <p class="in" style="animation-delay:.25s;margin:28px 0 0;max-width:620px;padding:16px 20px;border:1px solid rgba(255,255,255,.09);border-radius:12px;background:#17171E;font-size:16px;line-height:1.5">I help product teams ship interfaces people can use, by designing in Figma and building the same thing in code.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:40px;animation-delay:.3s" class="in">
-        <a class="btn btn-p" href="#research">Explore My Work
-          <svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-        <a class="btn btn-s" href="#contact">Let's Connect</a>
-      </div>
+
+  <div class="z-layer z-build" aria-hidden="true">
+    <div class="z-gridl2"></div>
+    <div class="wrap z-pad" style="position:relative">
+      <div class="z-tab">index.html</div>
+<pre class="z-code"><span class="z-row"><span class="z-ln">1</span><span class="z-tg">&lt;section</span> <span class="z-at">class</span>=<span class="z-st">"hero"</span><span class="z-tg">&gt;</span></span><span class="z-row"><span class="z-ln">2</span>  <span class="z-tg">&lt;p</span> <span class="z-at">class</span>=<span class="z-st">"name"</span><span class="z-tg">&gt;</span><span class="z-tx">Novshita A</span><span class="z-tg">&lt;/p&gt;</span></span><span class="z-row"><span class="z-ln">3</span>  <span class="z-tg">&lt;p</span> <span class="z-at">class</span>=<span class="z-st">"role"</span><span class="z-tg">&gt;</span><span class="z-tx">AI Engineer · Full-Stack Developer · UI/UX Designer</span><span class="z-tg">&lt;/p&gt;</span></span><span class="z-row"><span class="z-ln">4</span>  <span class="z-tg">&lt;h1&gt;</span><span class="z-tx">I research the problem,</span></span><span class="z-row"><span class="z-ln">5</span>      <span class="z-tx">design the solution,</span></span><span class="z-row"><span class="z-ln">6</span>      <span class="z-tx">and build it myself.</span><span class="z-tg">&lt;/h1&gt;</span></span><span class="z-row"><span class="z-ln">7</span>  <span class="z-tg">&lt;p</span> <span class="z-at">class</span>=<span class="z-st">"lead"</span><span class="z-tg">&gt;</span><span class="z-tx">B.E. in AI and Data Science.</span></span><span class="z-row"><span class="z-ln">8</span>      <span class="z-tx">AI intern at STG Labs.</span><span class="z-tg">&lt;/p&gt;</span></span><span class="z-row"><span class="z-ln">9</span>  <span class="z-tg">&lt;a</span> <span class="z-at">class</span>=<span class="z-st">"btn"</span> <span class="z-at">href</span>=<span class="z-st">"#work"</span><span class="z-tg">&gt;</span><span class="z-tx">View my work</span><span class="z-tg">&lt;/a&gt;</span></span><span class="z-row"><span class="z-ln">10</span><span class="z-tg">&lt;/section&gt;</span></span></pre>
     </div>
-    <sc-if value="{{ full }}" hint-placeholder-val="{{ false }}">
-    <div class="steps in" style="animation-delay:.4s">
-      <a class="step" href="#research"><em>01</em><b>Research</b><span>Understand the problem</span></a>
-      <a class="step" href="#design"><em>02</em><b>Design</b><span>Turn insight into decisions</span></a>
-      <a class="step" href="#prototyping"><em>03</em><b>Prototype</b><span>Test ideas in motion</span></a>
-      <a class="step" href="#outcomes"><em>04</em><b>Outcomes</b><span>Measure what changed</span></a>
-    </div>
-    </sc-if>
   </div>
-</section>
+  <div class="z-lens" aria-hidden="true"></div>
 
-<section id="research" class="sec">
-  <div class="wrap">
-    <div class="rv">
-      <div class="eyebrow"><i></i>02<b>Research</b></div>
-      <h2 class="h2">Understanding the problem before solving it</h2>
-      <p class="lede">Three projects, each told in order: the problem, the decisions, the prototype and the outcome.</p>
-    </div>
-    <sc-if value="{{ full }}" hint-placeholder-val="{{ false }}">
-    <div class="rv" style="margin-top:40px">
-      <span class="lab">Case study</span>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px" role="group" aria-label="Choose a case study">
-        <sc-for list="{{csBtns}}" as="c" hint-placeholder-count="4"><button class="pill" aria-pressed="{{ c.on }}" sc-camel-on-click="{{ c.pick }}">{{ c.label }}</button></sc-for>
-      </div>
-      <div style="margin-top:24px"><button class="btn btn-s btn-sm" sc-camel-on-click="{{ setQuick }}">← All case studies</button></div>
-      <div class="card tg" style="margin-top:20px"><span class="lab">Core value of this case study</span><p class="hd" style="font-size:24px;line-height:1.35;color:#F5F5F7;margin-top:12px;font-weight:500;max-width:860px"><span>{{ cs.core }}</span></p></div>
-    </div>
-    </sc-if>
-
-    <sc-if value="{{ quick }}" hint-placeholder-val="{{ true }}">
-      <div style="display:flex;flex-direction:column;gap:20px;margin-top:40px">
-        <sc-for list="{{csCards}}" as="c" hint-placeholder-count="4">
-          <article class="card hv rv">
-            <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start">
-              <div><span class="num">{{ c.n }}</span><h4 style="font-size:24px">{{ c.name }}</h4></div>
-              <button class="btn btn-p btn-sm" sc-camel-on-click="{{ c.open }}">Explore more →</button>
-            </div>
-            <p class="hd" style="font-size:19px;line-height:1.4;color:#F5F5F7;font-weight:500;margin-top:6px;max-width:820px"><span>{{ c.core }}</span></p>
-            <div class="cols" style="margin-top:24px">
-              <div><span class="lab" style="color:#C4B5FD">Overview</span><p style="margin-top:8px"><span>{{ c.ov }}</span></p></div>
-              <div><span class="lab" style="color:#C4B5FD">Layout &amp; design</span><p style="margin-top:8px"><span>{{ c.ld }}</span></p></div>
-              <div><span class="lab" style="color:#C4B5FD">Outcomes</span><p style="margin-top:8px"><span>{{ c.oc }}</span></p></div>
-            </div>
-          </article>
-        </sc-for>
-      </div>
-    </sc-if>
-    <sc-if value="{{ full }}" hint-placeholder-val="{{ false }}">
-    <div class="bento" style="margin-top:56px">
-      <article class="card hv c7 rv">
-        <span class="lab">Project overview</span>
-        <h4 style="font-size:28px"><span>{{ cs.name }}</span></h4>
-        <p><span>{{ cs.desc }}</span></p>
-        <div class="meta">
-          <div><span class="lab">Role</span><span>{{ cs.role }}</span></div>
-          <div><span class="lab">Timeline</span><span class="{{ cs.tc }}">{{ cs.time }}</span></div>
-          <div><span class="lab">Team</span><span class="{{ cs.tc }}">{{ cs.team }}</span></div>
-          <div><span class="lab">Tools</span><span>{{ cs.tools }}</span></div>
-        </div>
-      </article>
-      <article class="card tg c5 rv">
-        <span class="lab">Problem statement</span>
-        <p class="hd" style="font-size:24px;line-height:1.3;color:#F5F5F7;margin-top:14px;font-weight:500"><span class="{{ cs.pc }}">{{ cs.problem }}</span></p>
-      </article>
-
-      <article class="card hv c4 rv">
-        <span class="lab">Research objectives</span>
-        <ol class="olist" style="margin-top:18px">
-          <li><span class="num">01</span><span class="ph">[What you needed to learn first]</span></li>
-          <li><span class="num">02</span><span class="ph">[A second question to answer]</span></li>
-          <li><span class="num">03</span><span class="ph">[A third question to answer]</span></li>
-        </ol>
-      </article>
-      <article class="card c8 rv">
-        <span class="lab">Research methods</span>
-        <div class="mgrid" style="margin-top:18px">
-          <div class="mm"><b>User interviews</b><span class="ph">[n] participants</span></div>
-          <div class="mm"><b>Surveys</b><span class="ph">[n] responses</span></div>
-          <div class="mm"><b>Competitor analysis</b><span class="ph">[n] products</span></div>
-          <div class="mm"><b>Usability testing</b><span class="ph">[n] sessions</span></div>
-        </div>
-      </article>
-
-      <article class="card c7 rv">
-        <span class="lab">Survey results</span>
-        <h4><span class="ph">[Survey question or finding]</span></h4>
-        <div class="bars" role="img" aria-label="Placeholder bar chart. Replace with real survey data.">
-          <div style="height:78%"></div><div style="height:54%"></div><div style="height:38%"></div><div style="height:24%"></div><div style="height:12%"></div>
-        </div>
-        <div class="baxis"><span>[Option A]</span><span>[Option B]</span><span>[Option C]</span><span>[Option D]</span><span>[Option E]</span></div>
-        <p style="margin-top:14px;font-size:13px">Layout only. Replace the bars with your own data.</p>
-      </article>
-      <article class="card c5 rv">
-        <span class="lab">Interview themes</span>
-        <h4><span class="ph">[Theme breakdown]</span></h4>
-        <div style="display:flex;align-items:center;gap:24px;margin-top:20px;flex-wrap:wrap">
-          <svg width="150" height="150" sc-camel-view-box="0 0 150 150" role="img" aria-label="Placeholder donut chart" style="flex:none">
-            <circle cx="75" cy="75" r="56" fill="none" stroke="#FFB38A" stroke-opacity=".55" stroke-width="18" stroke-dasharray="6 5"></circle>
-            <circle cx="75" cy="75" r="56" fill="none" stroke="#A78BFA" stroke-opacity=".7" stroke-width="18" stroke-dasharray="130 400" transform="rotate(-90 75 75)"></circle>
-          </svg>
-          <ul style="display:flex;flex-direction:column;gap:10px;font-size:14px">
-            <li style="display:flex;gap:10px;align-items:center"><i style="width:10px;height:10px;border-radius:2px;background:#A78BFA;display:block"></i><span class="ph">[Theme 1]</span></li>
-            <li style="display:flex;gap:10px;align-items:center"><i style="width:10px;height:10px;border-radius:2px;border:1px dashed #FFB38A;display:block"></i><span class="ph">[Theme 2]</span></li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="card c12 rv">
-        <span class="lab">Competitor analysis</span>
-        <div class="tbl">
-          <div class="tr th"><div>Product</div><div class="ph">[Criterion 1]</div><div class="ph">[Criterion 2]</div><div class="ph">[Criterion 3]</div><div class="ph">[Criterion 4]</div></div>
-          <div class="tr"><div class="ph">[Competitor A]</div><div><i class="dot"></i></div><div><i class="dot"></i></div><div><i class="dot"></i></div><div><i class="dot"></i></div></div>
-          <div class="tr"><div class="ph">[Competitor B]</div><div><i class="dot"></i></div><div><i class="dot"></i></div><div><i class="dot"></i></div><div><i class="dot"></i></div></div>
-          <div class="tr us"><div style="color:#C4B5FD;font-weight:600">Your solution</div><div><i class="dot"></i></div><div><i class="dot"></i></div><div><i class="dot"></i></div><div><i class="dot"></i></div></div>
-        </div>
-      </article>
-    </div>
-
-    <div class="sub rv"><span class="lab">Findings</span><h3>Key insights and pain points</h3></div>
-    <div class="bento">
-      <div class="c8 acc rv">
-        <sc-for list="{{insights}}" as="i" hint-placeholder-count="4">
-          <div>
-            <button class="ah" aria-expanded="{{ i.open }}" sc-camel-on-click="{{ i.toggle }}">
-              <span class="num">{{ i.n }}</span>
-              <span class="t ph">{{ i.title }}</span>
-              <span class="s" aria-hidden="true">{{ i.sign }}</span>
-            </button>
-            <sc-if value="{{ i.open }}" hint-placeholder-val="{{ false }}">
-              <div class="ab">
-                <div><span class="lab">Evidence</span><span class="ph">[Data point or quote that supports this insight]</span></div>
-                <div><span class="lab">Pain point</span><span class="ph">[The user frustration it reveals]</span></div>
-                <div><span class="lab">Design implication</span><span class="ph">[What this changes in the design]</span></div>
-              </div>
-            </sc-if>
-          </div>
-        </sc-for>
-      </div>
-      <div class="c4" style="display:flex;flex-direction:column;gap:20px">
-        <article class="card rv">
-          <span class="lab">User pain points</span>
-          <ul class="bl" style="margin-top:18px">
-            <li><span class="ph">[Pain point 1]</span></li><li><span class="ph">[Pain point 2]</span></li><li><span class="ph">[Pain point 3]</span></li><li><span class="ph">[Pain point 4]</span></li>
-          </ul>
-        </article>
-        <article class="card tg rv" style="background:linear-gradient(160deg,rgba(124,92,240,.16),#17171E 60%)">
-          <span class="lab">The insight that changed the brief</span>
-          <p class="hd" style="font-size:20px;line-height:1.35;color:#F5F5F7;margin-top:12px;font-weight:500"><span class="ph">[Your most important insight, in one sentence.]</span></p>
-        </article>
-      </div>
-    </div>
-    <article class="card rv" style="margin-top:20px">
-      <span class="lab">Reflection</span>
-      <div class="cols" style="margin-top:18px">
-        <div><span class="lab" style="color:#C4B5FD">Assumption I started with</span><p style="margin-top:8px"><span class="ph">[What you believed before the research.]</span></p></div>
-        <div><span class="lab" style="color:#C4B5FD">What the evidence showed</span><p style="margin-top:8px"><span class="ph">[What actually turned out to be true.]</span></p></div>
-        <div><span class="lab" style="color:#C4B5FD">What I would do differently</span><p style="margin-top:8px"><span class="ph">[How you would run the research next time.]</span></p></div>
-      </div>
-    </article>
-    </sc-if>
-  </div>
-</section>
-
-<sc-if value="{{ full }}" hint-placeholder-val="{{ false }}">
-<section id="design" class="sec" style="background:linear-gradient(180deg,#101014,#13131A 50%,#101014)">
-  <div class="wrap">
-    <div class="rv">
-      <div class="eyebrow"><i></i>03<b>Design</b></div>
-      <h2 class="h2">From insights to design decisions</h2>
-      <p class="lede">Every choice below traces back to something the research showed. Pick an insight to see the decision it produced.</p>
-    </div>
-
-    <div class="bento" style="margin-top:56px">
-      <article class="card hv c5 rv">
-        <span class="lab">Design goals</span>
-        <ol class="olist" style="margin-top:18px">
-          <li><span class="num">01</span><span class="ph">[Goal tied to research objective 1]</span></li>
-          <li><span class="num">02</span><span class="ph">[Goal tied to research objective 2]</span></li>
-          <li><span class="num">03</span><span class="ph">[Goal tied to research objective 3]</span></li>
-        </ol>
-      </article>
-      <article class="card c7 rv">
-        <span class="lab">Design principles</span>
-        <div class="pr" style="margin-top:18px">
-          <div><b class="ph">[Principle 1]</b><span class="muted">[One line on how it shows up in the UI]</span></div>
-          <div><b class="ph">[Principle 2]</b><span class="muted">[One line on how it shows up in the UI]</span></div>
-          <div><b class="ph">[Principle 3]</b><span class="muted">[One line on how it shows up in the UI]</span></div>
-          <div><b class="ph">[Principle 4]</b><span class="muted">[One line on how it shows up in the UI]</span></div>
-        </div>
-      </article>
-
-      <article class="card tg c12 rv">
-        <span class="lab">Insight to design</span>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px" role="group" aria-label="Choose an insight">
-          <sc-for list="{{pairs}}" as="p" hint-placeholder-count="3">
-            <button class="pill" aria-pressed="{{ p.on }}" sc-camel-on-click="{{ p.pick }}">{{ p.label }}</button>
-          </sc-for>
-        </div>
-        <div class="cmp">
-          <div class="pn">
-            <span class="lab">Research insight</span>
-            <p class="hd" style="font-size:20px;line-height:1.4;color:#F5F5F7;font-weight:500"><span class="ph">{{ pair.insight }}</span></p>
-          </div>
-          <div class="arw" aria-hidden="true"><svg width="32" height="32" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
-          <div class="pn" style="border:1px solid rgba(167,139,250,.4)">
-            <span class="lab" style="color:#C4B5FD">Design decision</span>
-            <p class="hd" style="font-size:20px;line-height:1.4;color:#F5F5F7;font-weight:500"><span class="ph">{{ pair.decision }}</span></p>
-          </div>
-        </div>
-        <div class="why"><b>Why this works.</b> <span class="ph">{{ pair.why }}</span></div>
-      </article>
-
-      <article class="card c6 rv">
-        <span class="lab">Information architecture</span>
-        <div class="tree" role="img" aria-label="Placeholder site map: a home node with three sections and two pages under each">
-          <div class="nd r">[Home]</div>
-          <div class="trow">
-            <div class="tcol"><div class="nd l2 ph">[Section A]</div><div class="nd ph">[Page]</div><div class="nd ph">[Page]</div></div>
-            <div class="tcol"><div class="nd l2 ph">[Section B]</div><div class="nd ph">[Page]</div><div class="nd ph">[Page]</div></div>
-            <div class="tcol"><div class="nd l2 ph">[Section C]</div><div class="nd ph">[Page]</div><div class="nd ph">[Page]</div></div>
-          </div>
-        </div>
-      </article>
-      <article class="card c6 rv">
-        <span class="lab">Primary user flow</span>
-        <div class="flow">
-          <div class="nd ph">[Entry point]</div>
-          <svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-          <div class="nd ph">[Step 1]</div>
-          <svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-          <div class="nd ph">[Step 2]</div>
-          <svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-          <div class="nd g ph">[Goal reached]</div>
-        </div>
-        <p style="margin-top:20px">Describe where users drop off today and where this flow removes friction.</p>
-      </article>
-
-      <article class="card c4 rv">
-        <span class="lab">Colour palette</span>
-        <div class="sw3">
-          <div class="swatch" style="background:#101014;color:#A1A1AA">Base</div>
-          <div class="swatch" style="background:#17171E;color:#A1A1AA">Surface</div>
-          <div class="swatch" style="background:#A78BFA;color:#101014">Accent</div>
-          <div class="swatch" style="background:#FFB38A;color:#101014">Warm</div>
-        </div>
-        <p style="margin-top:14px;font-size:13px">Sample palette. Replace with your project's colours and note contrast ratios.</p>
-      </article>
-      <article class="card c4 rv">
-        <span class="lab">Typography</span>
-        <p class="hd" style="font-size:44px;font-weight:600;color:#F5F5F7;margin-top:12px;line-height:1">Aa</p>
-        <p style="margin-top:10px;color:#F5F5F7;font-size:15px">Space Grotesk <span class="muted">/ headings</span></p>
-        <p style="color:#F5F5F7;font-size:15px">Inter <span class="muted">/ body</span></p>
-      </article>
-      <article class="card c4 rv">
-        <span class="lab">Components</span>
-        <div style="display:flex;flex-direction:column;gap:14px;margin-top:16px">
-          <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-p btn-sm">Primary</button><button class="btn btn-s btn-sm">Secondary</button></div>
-          <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px">Notifications
-            <button class="sw" role="switch" aria-checked="{{ tog }}" aria-label="Notifications" sc-camel-on-click="{{ flip }}"><i></i></button></label>
-          <label style="display:flex;flex-direction:column;gap:6px;font-size:14px">Input field<input class="inp" type="text" placeholder="Focus me"></label>
-        </div>
-      </article>
-
-      <article class="card c6 rv">
-        <span class="lab">Important UI decision</span>
-        <h4><span class="ph">[Name the decision]</span></h4>
-        <div style="display:flex;gap:8px;margin:14px 0" role="group" aria-label="Before or after">
-          <button class="pill" aria-pressed="{{ isBefore }}" sc-camel-on-click="{{ setBefore }}">Before</button>
-          <button class="pill" aria-pressed="{{ isAfter }}" sc-camel-on-click="{{ setAfter }}">After</button>
-        </div>
-        <sc-if value="{{ isBefore }}" hint-placeholder-val="{{ true }}">
-          <div class="ui" role="img" aria-label="Placeholder: cluttered layout before the redesign">
-            <div class="ln" style="width:90%"></div><div class="ln" style="width:40%"></div><div class="ln" style="width:75%"></div>
-            <div style="display:flex;gap:6px"><div class="ln" style="width:28%;height:22px"></div><div class="ln" style="width:28%;height:22px"></div><div class="ln" style="width:28%;height:22px"></div></div>
-            <div class="ln" style="width:60%"></div><div class="ln" style="width:85%"></div>
-          </div>
-        </sc-if>
-        <sc-if value="{{ isAfter }}" hint-placeholder-val="{{ false }}">
-          <div class="ui" role="img" aria-label="Placeholder: simplified layout after the redesign" style="justify-content:space-between">
-            <div><div class="ln" style="width:55%;height:12px;background:#F5F5F7;opacity:.85"></div><div class="ln" style="width:80%;margin-top:12px"></div></div>
-            <div style="height:56px;border-radius:10px;border:1px solid rgba(167,139,250,.4);background:#17171E"></div>
-            <div style="height:44px;width:140px;border-radius:10px;background:#A78BFA"></div>
-          </div>
-        </sc-if>
-        <p style="margin-top:14px;font-size:13px">Placeholder wireframes. Swap in real before and after screenshots.</p>
-      </article>
-      <article class="card c6 rv">
-        <span class="lab">Why these choices</span>
-        <ul class="dec" style="margin-top:16px">
-          <li><span class="num">01</span><div><b class="ph">[Decision]</b><span class="muted">[The insight behind it and the trade-off you accepted.]</span></div></li>
-          <li><span class="num">02</span><div><b class="ph">[Decision]</b><span class="muted">[The insight behind it and the trade-off you accepted.]</span></div></li>
-          <li><span class="num">03</span><div><b class="ph">[Decision]</b><span class="muted">[The insight behind it and the trade-off you accepted.]</span></div></li>
-        </ul>
-      </article>
+  <div class="wrap z-ctrl">
+    <div class="z-ctrlin">
+      <span class="z-hint">
+        <svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 8-6 2-3 6z"></path></svg>
+        Move your cursor over the headline to see how it's built.
+      </span>
+      <span class="z-sv">View source
+        <button class="z-tt" role="switch" aria-checked="{{ pinned }}" aria-label="Show the code version of this page" sc-camel-on-click="{{ togglePin }}">
+          <span class="z-trk"><i class="z-knob"></i></span>
+        </button>
+      </span>
     </div>
   </div>
 </section>
 
-<section id="prototyping" class="sec">
-  <div class="wrap">
-    <div class="rv">
-      <div class="eyebrow"><i></i>04<b>Prototyping</b></div>
-      <h2 class="h2">From ideas to interactive experiences</h2>
-      <p class="lede">Move through the stages to see how the design evolved, from first sketches to a clickable prototype.</p>
-    </div>
-
-    <div class="tabs rv" role="tablist" aria-label="Design stages">
-      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
-        <button class="pill" role="tab" aria-selected="{{ t.on }}" sc-camel-on-click="{{ t.pick }}">{{ t.label }}</button>
-      </sc-for>
-    </div>
-
-    <div class="panel" role="tabpanel">
-      <sc-if value="{{ tSketch }}" hint-placeholder-val="{{ true }}">
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px">
-          <figure style="margin:0"><div data-picture-slot="" style="width:100%;aspect-ratio:4/3" class="slot">Sketch 1: drop a photo of your sketch</div><figcaption class="cap"><b>Sketch 1</b> <span class="ph">[Problem it explored]</span><br><span class="muted">Learned:</span> <span class="ph">[What this sketch taught me]</span></figcaption></figure>
-          <figure style="margin:0"><div data-picture-slot="" style="width:100%;aspect-ratio:4/3" class="slot">Sketch 2: drop a photo of your sketch</div><figcaption class="cap"><b>Sketch 2</b> <span class="ph">[Problem it explored]</span><br><span class="muted">Learned:</span> <span class="ph">[What this sketch taught me]</span></figcaption></figure>
-          <figure style="margin:0"><div data-picture-slot="" style="width:100%;aspect-ratio:4/3" class="slot">Sketch 3: drop a photo of your sketch</div><figcaption class="cap"><b>Sketch 3</b> <span class="ph">[Problem it explored]</span><br><span class="muted">Learned:</span> <span class="ph">[What this sketch taught me]</span></figcaption></figure>
-        </div>
-      </sc-if>
-      <sc-if value="{{ tWire }}" hint-placeholder-val="{{ false }}">
-        <div class="wfr">
-          <figure style="margin:0">
-            <div class="wfb" role="img" aria-label="Placeholder low-fidelity wireframe"><div class="bar" style="width:100%"></div><div class="hr"></div><div class="cs"><div></div><div></div><div></div></div><div class="bar" style="width:55%"></div></div>
-            <figcaption class="cap"><b>Low-fidelity</b> <span class="ph">[What this round tested: structure and flow]</span></figcaption>
-          </figure>
-          <figure style="margin:0">
-            <div class="wfb hf" role="img" aria-label="Placeholder high-fidelity wireframe"><div class="bar" style="width:100%"></div><div class="hr"></div><div class="cs"><div></div><div></div><div></div></div><div style="height:40px;width:130px;border-radius:9px;background:#A78BFA"></div></div>
-            <figcaption class="cap"><b>High-fidelity</b> <span class="ph">[What changed: spacing, hierarchy, content]</span></figcaption>
-          </figure>
-        </div>
-      </sc-if>
-      <sc-if value="{{ tFinal }}" hint-placeholder-val="{{ false }}">
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px">
-          <figure style="margin:0"><div data-picture-slot="" style="width:100%;aspect-ratio:16/10" class="slot">Final screen 1: drop a screenshot</div><figcaption class="cap"><b>[Screen name]</b> <span class="ph">[What it does]</span></figcaption></figure>
-          <figure style="margin:0"><div data-picture-slot="" style="width:100%;aspect-ratio:16/10" class="slot">Final screen 2: drop a screenshot</div><figcaption class="cap"><b>[Screen name]</b> <span class="ph">[What it does]</span></figcaption></figure>
-          <figure style="margin:0"><div data-picture-slot="" style="width:100%;aspect-ratio:16/10" class="slot">Final screen 3: drop a screenshot</div><figcaption class="cap"><b>[Screen name]</b> <span class="ph">[What it does]</span></figcaption></figure>
-          <p class="cap" style="grid-column:1/-1;margin:0">Under an NDA? Recreate or blur confidential screens, and show your process and reasoning instead of the client's interface.</p>
-        </div>
-      </sc-if>
-      <sc-if value="{{ tProto }}" hint-placeholder-val="{{ false }}">
-        <div class="card" style="display:flex;gap:48px;flex-wrap:wrap;align-items:center;justify-content:center;padding:40px">
-          <div class="phone" aria-label="Clickable prototype preview">
-            <sc-if value="{{ s0 }}" hint-placeholder-val="{{ true }}">
-              <div class="scr">
-                <div class="lab">Screen 1</div>
-                <div style="height:150px;border-radius:12px;background:linear-gradient(120deg,#7C5CF0,#FFB38A);opacity:.85"></div>
-                <div class="ln" style="width:70%;height:12px;background:#F5F5F7;opacity:.85"></div><div class="ln" style="width:90%"></div><div class="ln" style="width:60%"></div>
-                <button class="btn btn-p" style="margin-top:auto" sc-camel-on-click="{{ next }}">Continue</button>
-              </div>
-            </sc-if>
-            <sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}">
-              <div class="scr">
-                <div class="lab">Screen 2</div>
-                <div class="row"><i class="av"></i><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div class="ln" style="width:60%"></div><div class="ln" style="width:35%"></div></div></div>
-                <div class="row"><i class="av"></i><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div class="ln" style="width:70%"></div><div class="ln" style="width:40%"></div></div></div>
-                <div class="row"><i class="av"></i><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div class="ln" style="width:50%"></div><div class="ln" style="width:30%"></div></div></div>
-                <button class="btn btn-p" style="margin-top:auto" sc-camel-on-click="{{ next }}">Continue</button>
-              </div>
-            </sc-if>
-            <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
-              <div class="scr" style="align-items:center;justify-content:center;text-align:center">
-                <svg width="64" height="64" sc-camel-view-box="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Success"><circle cx="12" cy="12" r="10"></circle><path d="M8 12.5l3 3 5-6"></path></svg>
-                <div class="hd" style="font-size:20px;font-weight:600">Goal reached</div>
-                <div class="ln" style="width:70%"></div>
-                <button class="btn btn-s" style="margin-top:auto;width:100%" sc-camel-on-click="{{ restart }}">Restart</button>
-              </div>
-            </sc-if>
-          </div>
-          <div style="flex:1;min-width:260px;max-width:440px;display:flex;flex-direction:column;gap:16px">
-            <span class="lab">Clickable prototype</span>
-            <h4 class="hd" style="font-size:26px;font-weight:600;margin:0">Try the flow</h4>
-            <p class="muted" style="font-size:15px">A three-screen placeholder you can click through. Replace it with an embed or a link to your live prototype.</p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap" role="group" aria-label="Prototype screens">
-              <sc-for list="{{stepBtns}}" as="b" hint-placeholder-count="3">
-                <button class="pill" aria-pressed="{{ b.on }}" sc-camel-on-click="{{ b.pick }}">{{ b.label }}</button>
-              </sc-for>
-            </div>
-            <button class="btn btn-s" style="align-self:flex-start" disabled="" aria-disabled="true">Open full prototype</button>
-          </div>
-        </div>
-      </sc-if>
-    </div>
-
-    <div class="sub rv"><span class="lab">Iterations</span><h3>What changed between versions</h3></div>
-    <div class="tl rv">
-      <div class="tli"><span class="num">V1</span><h4 class="hd" style="font-size:19px;font-weight:600;margin:6px 0"><span class="ph">[First version]</span></h4><p class="muted" style="font-size:15px"><span class="ph">[What testing showed, and what you changed.]</span></p></div>
-      <div class="tli"><span class="num">V2</span><h4 class="hd" style="font-size:19px;font-weight:600;margin:6px 0"><span class="ph">[Second version]</span></h4><p class="muted" style="font-size:15px"><span class="ph">[What testing showed, and what you changed.]</span></p></div>
-      <div class="tli"><span class="num">V3</span><h4 class="hd" style="font-size:19px;font-weight:600;margin:6px 0"><span class="ph">[Final version]</span></h4><p class="muted" style="font-size:15px"><span class="ph">[What testing showed, and what you changed.]</span></p></div>
-    </div>
-  </div>
+<section id="research" class="zs cs-sec">
+  <div class="wrap cs-hero rv"><span class="cs-cap">Selected work</span><h2 class="cs-h1">Three case studies</h2>
+    <p>Each one follows the same path: the problem, who it is for, how I worked on it, and what came out. Open any project's links to explore further.</p>
+    <nav class="cs-jump" aria-label="Case studies"><a href="#docinsight"><b>01</b>DocInsight</a><a href="#chatbot"><b>02</b>Student Chatbot</a><a href="#interview"><b>03</b>Rate My Interview</a></nav>
+    <span class="cs-legend"><i></i>Dashed boxes mark details still to be added.</span></div>
+  <div id="docinsight" class="cs-item"><div class="cs-grid">
+<div class="cs-rail rv"><div class="cs-no" aria-hidden="true">01</div><span class="cs-cap" style="display:block;margin-top:8px">Case study 01</span><h2>DocInsight</h2><p class="cs-one">A document workspace where every answer shows its source.</p><dl class="cs-meta"><div><dt>Role</dt><dd>UI/UX design and front end</dd></div><div><dt>Type</dt><dd>Web app</dd></div><div><dt>Stack</dt><dd>React, Vite</dd></div><div><dt>Status</dt><dd>Live demo</dd></div></dl></div>
+<div class="cs-main"><div class="cs-blk rv"><h3>Overview</h3><p class="cs-lead">How do you get someone to trust data that an AI extracted from their documents?</p><p>DocInsight is a document workspace. You can classify PDFs, review the extracted data as a table or JSON, and ask questions with your files.</p></div><div class="cs-blk rv"><h3>Outcome</h3><p>DocInsight is a working prototype with a live demo. Every extracted field shows a confidence percentage, and only the uncertain ones are flagged for review.</p>
+<div class="cs-sts"><div class="cs-st"><b>5</b><span>document types classified</span></div><div class="cs-st"><b>4</b><span>steps from upload to reviewed</span></div><div class="cs-st"><b>3</b><span>views per document: Data, JSON, Original</span></div><div class="cs-st"><b>5</b><span>documents per chat question, with sources</span></div></div></div><details class="cs-more"><summary class="cs-btn o"><span class="cs-open">Explore more</span><span class="cs-close">Show less</span></summary><div class="cs-morebody"><div class="cs-blk rv"><h3>Process</h3><ol class="cs-pr"><li class="cs-ps"><h4>Research</h4><p>To understand the market, I studied existing document-processing tools, including Docsumo, ChatDoc and Rossum AI. I looked at how each one handles uploading, reviewing extracted data and asking questions about documents. This helped me define what DocInsight should offer, and I focused on making every extracted field and answer traceable to its source.</p></li><li class="cs-ps"><h4>Sketches and wireframes</h4><p>Low-fidelity wireframes for the sign-in, review and question flows, made to settle the layout before visual design. Click one to enlarge.</p><div class="cs-wfs"><figure class="cs-fig"><input type="checkbox" id="cslb1" class="cs-lbx" aria-hidden="true" tabindex="-1"><label for="cslb1" class="cs-lbt" title="Click to enlarge"><img src="images/docinsight-wf-signin.png" alt="Low-fidelity wireframe of the sign-in screen" loading="lazy"></label><div class="cs-lbo"><label for="cslb1" class="cs-lbb" aria-label="Close"></label><img src="images/docinsight-wf-signin.png" alt="Low-fidelity wireframe of the sign-in screen (enlarged)"><span>Click outside the picture to close</span></div><figcaption>Sign in, with an answer preview.</figcaption></figure><figure class="cs-fig"><input type="checkbox" id="cslb2" class="cs-lbx" aria-hidden="true" tabindex="-1"><label for="cslb2" class="cs-lbt" title="Click to enlarge"><img src="images/docinsight-wf-documents.png" alt="Low-fidelity wireframe of the document review screen" loading="lazy"></label><div class="cs-lbo"><label for="cslb2" class="cs-lbb" aria-label="Close"></label><img src="images/docinsight-wf-documents.png" alt="Low-fidelity wireframe of the document review screen (enlarged)"><span>Click outside the picture to close</span></div><figcaption>Review: document list, upload progress, and Data, JSON and Original views.</figcaption></figure><figure class="cs-fig"><input type="checkbox" id="cslb3" class="cs-lbx" aria-hidden="true" tabindex="-1"><label for="cslb3" class="cs-lbt" title="Click to enlarge"><img src="images/docinsight-wf-ask.png" alt="Low-fidelity wireframe of the ask-questions screen" loading="lazy"></label><div class="cs-lbo"><label for="cslb3" class="cs-lbb" aria-label="Close"></label><img src="images/docinsight-wf-ask.png" alt="Low-fidelity wireframe of the ask-questions screen (enlarged)"><span>Click outside the picture to close</span></div><figcaption>Ask: answers with source references.</figcaption></figure></div></li><li class="cs-ps done"><h4>Design</h4><p>Screens for classifying, reviewing and asking questions, designed in Figma.</p></li><li class="cs-ps done"><h4>Build</h4><p>Built the interface in React with Vite and shipped a live demo.</p></li></ol></div><div class="cs-blk rv"><h3>Layout and design</h3><p>The main design decision: every answer and every extracted field shows where it came from, and one click opens the source document.</p><ul class="cs-dec"><li><b>Three views of one document.</b> Data is easy to read, JSON is the raw output, and Original shows the source file to check values against.</li><li><b>Problems come first.</b> Low-confidence fields sit in a "Needs your attention" block at the top, with a Confirm all button.</li><li><b>Progress you can see.</b> A four-step tracker (Uploaded, Classified, Extracted, Reviewed) shows where each document is.</li></ul><div class="cs-hfs"><figure class="cs-fig"><input type="checkbox" id="cslb4" class="cs-lbx" aria-hidden="true" tabindex="-1"><label for="cslb4" class="cs-lbt" title="Click to enlarge"><img src="images/docinsight-hf-review.jpg" alt="Final design of the DocInsight review screen" loading="lazy"></label><div class="cs-lbo"><label for="cslb4" class="cs-lbb" aria-label="Close"></label><img src="images/docinsight-hf-review.jpg" alt="Final design of the DocInsight review screen (enlarged)"><span>Click outside the picture to close</span></div><figcaption>Review: documents, status, and extracted fields.</figcaption></figure><figure class="cs-fig"><input type="checkbox" id="cslb5" class="cs-lbx" aria-hidden="true" tabindex="-1"><label for="cslb5" class="cs-lbt" title="Click to enlarge"><img src="images/docinsight-hf-signin.jpg" alt="Final design of the DocInsight sign-in screen" loading="lazy"></label><div class="cs-lbo"><label for="cslb5" class="cs-lbb" aria-label="Close"></label><img src="images/docinsight-hf-signin.jpg" alt="Final design of the DocInsight sign-in screen (enlarged)"><span>Click outside the picture to close</span></div><figcaption>Sign in, with a three-step preview.</figcaption></figure><figure class="cs-fig"><input type="checkbox" id="cslb6" class="cs-lbx" aria-hidden="true" tabindex="-1"><label for="cslb6" class="cs-lbt" title="Click to enlarge"><img src="images/docinsight-hf-ask.jpg" alt="Final design of the DocInsight ask screen" loading="lazy"></label><div class="cs-lbo"><label for="cslb6" class="cs-lbb" aria-label="Close"></label><img src="images/docinsight-hf-ask.jpg" alt="Final design of the DocInsight ask screen (enlarged)"><span>Click outside the picture to close</span></div><figcaption>Ask: answers with sources.</figcaption></figure></div></div></div></div></details></div></div></div><div id="chatbot" class="cs-item"><div class="cs-grid">
+<div class="cs-rail rv"><div class="cs-no" aria-hidden="true">02</div><span class="cs-cap" style="display:block;margin-top:8px">Case study 02</span><h2>AI Chatbot for Personalized Student Assistance</h2><p class="cs-one">A study assistant that answers like it knows the student.</p><dl class="cs-meta"><div><dt>Role</dt><dd>Design, front end and back end</dd></div><div><dt>Type</dt><dd>Web app, AI assistant</dd></div><div><dt>Stack</dt><dd>Google Gemini API</dd></div><div><dt>Status</dt><dd>On GitHub</dd></div></dl></div>
+<div class="cs-main"><div class="cs-blk rv"><h3>Overview</h3><p class="cs-lead">What does a student need from a chatbot that a generic one does not give?</p><div class="cs-todo"><b>Add:</b> two or three sentences on the problem you set out to solve and what personalised means in your project.</div></div><div class="cs-blk rv"><h3>Outcome</h3><div class="cs-todo"><b>Add:</b> what works today and what you would build next. Leave out numbers you did not measure.</div></div><details class="cs-more"><summary class="cs-btn o"><span class="cs-open">Explore more</span><span class="cs-close">Show less</span></summary><div class="cs-morebody"><div class="cs-blk rv"><h3>Process</h3><ol class="cs-pr"><li class="cs-ps"><h4>Research</h4><div class="cs-todo"><b>Add:</b> what you looked at: other student tools, your own experience as a student, or classmates you asked.</div></li><li class="cs-ps"><h4>Sketches and wireframes</h4><div class="cs-todo"><b>Add:</b> first layouts of the chat and any personalisation screens.</div></li><li class="cs-ps"><h4>Design</h4><div class="cs-todo"><b>Add:</b> how you shaped the conversation and the screens.</div></li><li class="cs-ps done"><h4>Build</h4><p>Built both the front end and the back end, with answers powered by the Google Gemini API.</p></li></ol></div><div class="cs-blk rv"><h3>Layout and design</h3><div class="cs-todo"><b>Add:</b> the key decisions about layout, tone of the conversation and how personalisation shows up.</div><div class="cs-shots"><div class="cs-slot w">Chat screen</div><div class="cs-slot">Personalisation or onboarding</div><div class="cs-slot">Answer with study help</div></div></div></div></details></div></div></div><div id="interview" class="cs-item"><div class="cs-grid">
+<div class="cs-rail rv"><div class="cs-no" aria-hidden="true">03</div><span class="cs-cap" style="display:block;margin-top:8px">Case study 03</span><h2>Rate My Interview</h2><p class="cs-one">Interview practice that gives useful, not harsh, feedback.</p><dl class="cs-meta"><div><dt>Role</dt><dd>Design, front end and back end</dd></div><div><dt>Type</dt><dd>Web app, AI feedback</dd></div><div><dt>Stack</dt><dd>Local Ollama model (llama3.2)</dd></div><div><dt>Status</dt><dd>On GitHub</dd></div></dl></div>
+<div class="cs-main"><div class="cs-blk rv"><h3>Overview</h3><p class="cs-lead">How do you make interview practice feel low-pressure and still give feedback you can act on?</p><div class="cs-todo"><b>Add:</b> two or three sentences on who struggles with interviews and what the app does for them.</div></div><div class="cs-blk rv"><h3>Outcome</h3><div class="cs-todo"><b>Add:</b> what works today and what you would improve next. Leave out numbers you did not measure.</div></div><details class="cs-more"><summary class="cs-btn o"><span class="cs-open">Explore more</span><span class="cs-close">Show less</span></summary><div class="cs-morebody"><div class="cs-blk rv"><h3>Process</h3><ol class="cs-pr"><li class="cs-ps"><h4>Research</h4><div class="cs-todo"><b>Add:</b> what you looked at: how mock interviews and feedback usually work, or your own experience.</div></li><li class="cs-ps"><h4>Sketches and wireframes</h4><div class="cs-todo"><b>Add:</b> your first layouts for the question and feedback screens.</div></li><li class="cs-ps"><h4>Design</h4><div class="cs-todo"><b>Add:</b> how you chose to present feedback and keep the tone supportive.</div></li><li class="cs-ps done"><h4>Build</h4><p>Built the front end and back end, using a local Ollama model (llama3.2) to generate feedback.</p><div class="cs-todo"><b>Add:</b> why you chose a local model, such as privacy or cost, if that was the reason.</div></li></ol></div><div class="cs-blk rv"><h3>Layout and design</h3><div class="cs-todo"><b>Add:</b> the key decisions on the feedback screens and the flow from answering to results.</div><div class="cs-shots"><div class="cs-slot w">Question screen</div><div class="cs-slot">Feedback screen</div><div class="cs-slot">Results summary</div></div></div></div></details></div></div></div>
 </section>
-
-<section id="outcomes" class="sec" style="background:linear-gradient(180deg,#101014,#13131A 50%,#101014)">
-  <div class="wrap">
-    <div class="rv">
-      <div class="eyebrow"><i></i>05<b>Outcomes &amp; lessons</b></div>
-      <h2 class="h2">What changed, and what I learned</h2>
-      <p class="lede">Add only results you can verify. Until then, every figure below stays a placeholder.</p>
-    </div>
-
-    <div class="bento" style="margin-top:56px">
-      <article class="card c7 rv">
-        <span class="lab">Final solution</span>
-        <div data-picture-slot="" style="width:100%;aspect-ratio:16/9;margin-top:16px" class="slot">Final solution hero: drop a screenshot</div>
-        <p style="margin-top:16px"><span class="ph">[Two sentences on what you shipped and how it answers the problem statement.]</span></p>
-      </article>
-      <div class="c5" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">
-        <div class="mc rv"><span class="mv grad">[00%]</span><span class="ph" style="font-size:14px">[Metric name]</span></div>
-        <div class="mc rv"><span class="mv grad">[00]</span><span class="ph" style="font-size:14px">[Metric name]</span></div>
-        <div class="mc rv"><span class="mv grad">[0.0s]</span><span class="ph" style="font-size:14px">[Performance metric]</span></div>
-        <div class="mc rv"><span class="mv grad">[0/5]</span><span class="ph" style="font-size:14px">[Satisfaction score]</span></div>
-      </div>
-
-      <article class="card c6 rv">
-        <span class="lab">Before vs after</span>
-        <div style="margin-top:8px">
-          <div class="ba"><span class="ph" style="font-size:14px">[Metric 1]</span>
-            <div class="bab"><span>Before</span><div class="t"><i style="width:70%"></i></div><span class="ph">[00]</span></div>
-            <div class="bab"><span>After</span><div class="t"><i class="n" style="width:40%"></i></div><span class="ph">[00]</span></div></div>
-          <div class="ba" style="border-bottom:0"><span class="ph" style="font-size:14px">[Metric 2]</span>
-            <div class="bab"><span>Before</span><div class="t"><i style="width:35%"></i></div><span class="ph">[00]</span></div>
-            <div class="bab"><span>After</span><div class="t"><i class="n" style="width:75%"></i></div><span class="ph">[00]</span></div></div>
-        </div>
-      </article>
-      <article class="card c6 rv">
-        <span class="lab">User feedback</span>
-        <div style="display:flex;flex-direction:column;gap:22px;margin-top:20px">
-          <div><p class="quote"><span class="ph">“[A real quote from a tester or stakeholder.]”</span></p><p style="margin-top:8px;font-size:13px"><span class="ph">[Name, role]</span></p></div>
-          <div style="padding-top:22px;border-top:1px solid rgba(255,255,255,.08)"><p class="quote"><span class="ph">“[A second quote.]”</span></p><p style="margin-top:8px;font-size:13px"><span class="ph">[Name, role]</span></p></div>
-        </div>
-      </article>
-    </div>
-
-    <div class="cols" style="margin-top:20px">
-      <article class="card hv rv"><span class="lab">Achievements</span><ul class="bl"><li><span class="ph">[Achievement]</span></li><li><span class="ph">[Achievement]</span></li><li><span class="ph">[Achievement]</span></li></ul></article>
-      <article class="card hv rv"><span class="lab">Challenges</span><ul class="bl"><li><span class="ph">[Challenge and how you handled it]</span></li><li><span class="ph">[Challenge and how you handled it]</span></li></ul></article>
-      <article class="card hv rv"><span class="lab">Lessons learned</span><ul class="bl"><li><span class="ph">[Lesson]</span></li><li><span class="ph">[Lesson]</span></li><li><span class="ph">[Lesson]</span></li></ul></article>
-      <article class="card hv rv"><span class="lab">What I would improve</span><ul class="bl"><li><span class="ph">[Next improvement]</span></li><li><span class="ph">[Next improvement]</span></li></ul></article>
-    </div>
-  </div>
-</section>
-</sc-if>
 
 <section id="projects" class="sec">
   <div class="wrap">
-    <div class="rv">
-      <div class="eyebrow"><i></i>06<b>Featured projects</b></div>
-      <h2 class="h2">Things I've built</h2>
-      <p class="lede">Full-stack and AI projects, from a document workspace prototype to an interview practice app.</p>
-    </div>
-
-    <div class="bento" style="margin-top:56px">
-      <article class="card hv pc c7 rv">
-        <div class="pimg"><img src="images/docinsight.png" alt="DocInsight sign-in page with the product tagline and an extracted invoice preview" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block"></div>
-        <div class="pb">
-          <div class="chips"><span class="chip v">Web app prototype</span><span class="chip">React</span><span class="chip">Vite</span><span class="chip">JavaScript</span><span class="chip">Vercel</span></div>
-          <h4>DocInsight</h4>
-          <p>A document workspace where you classify PDFs, review extracted data as a table or JSON, and ask questions with files. Every answer and extracted field shows where it came from, and one click opens the document. A front-end prototype: the AI behaviour is simulated.</p>
-          <div class="acts"><button class="btn btn-s btn-sm" disabled="" aria-disabled="true">View Case Study</button><a class="btn btn-s btn-sm" href="https://doc-insight-inky.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo</a></div>
-        </div>
-      </article>
-      <article class="card hv pc c5 rv">
-        <div class="pimg"><img src="images/rate-my-interview.png" alt="Rate My Interview landing page" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block"></div>
-        <div class="pb">
-          <div class="chips"><span class="chip v">AI app</span><span class="chip">Ollama (llama3.2)</span><span class="chip">FastAPI</span><span class="chip">SQLite</span><span class="chip">Docker</span></div>
-          <h4>Rate My Interview App</h4>
-          <p>Reads a resume PDF and uses a local Ollama model (llama3.2) to write 8 interview questions across 4 categories. Answers get an AI score from 0 to 10, with feedback on each answer and a results dashboard.</p>
-          <div class="acts"><button class="btn btn-s btn-sm" disabled="" aria-disabled="true">View Case Study</button><a class="btn btn-s btn-sm" href="https://github.com/novshita/Rate-My-Interview-App" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-        </div>
-      </article>
-      <article class="card hv pc c5 rv">
-        <div class="pimg"><img src="images/ai-chatbot.png" alt="AI Chatbot home page where a student enters a topic or question" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block"></div>
-        <div class="pb">
-          <div class="chips"><span class="chip v">AI assistant</span><span class="chip">Flask</span><span class="chip">Google Gemini API</span><span class="chip">SQLAlchemy</span><span class="chip">SQLite</span></div>
-          <h4>AI Chat-Bot for Personalized Student Assistance</h4>
-          <p>A learning assistant for students. Enter a topic or a question, and it builds a learning path, explains each module, recommends videos and generates quizzes, with an AI tutor chat on every module page.</p>
-          <div class="acts"><button class="btn btn-s btn-sm" disabled="" aria-disabled="true">View Case Study</button><a class="btn btn-s btn-sm" href="https://github.com/novshita/AI-Student-Chatbot" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-        </div>
-      </article>
-      <article class="card hv pc c7 rv">
-        <div class="pimg"><div data-picture-slot="" style="width:100%;aspect-ratio:16/10" class="slot">Project 4 preview</div></div>
-        <div class="pb">
-          <div class="chips"><span class="chip v">[Category]</span><span class="chip">[Tech]</span><span class="chip">[Tech]</span></div>
-          <h4 class="ph">[Project 4 title]</h4>
-          <p><span class="ph">[One or two sentences.]</span></p>
-          <div class="acts"><button class="btn btn-s btn-sm" disabled="" aria-disabled="true">View Case Study</button><button class="btn btn-s btn-sm" disabled="" aria-disabled="true">GitHub</button></div>
-        </div>
-      </article>
-    </div>
-
-    <div class="sub rv"><span class="lab">Engineering</span><h3>Under the hood: full-stack work</h3></div>
-    <div class="bento">
-      <article class="card hv c4 rv"><span class="lab">Frontend</span><h4>DocInsight interface</h4><p>The interface for a document workspace: flows for classifying PDFs, reviewing extracted data as a table or JSON, and asking questions with files. Every answer and extracted field shows where it came from, and one click opens the document.</p><div class="chips" style="margin-top:14px"><span class="chip">React</span><span class="chip">Vite</span></div></article>
-      <article class="card hv c4 rv"><span class="lab">Backend and data</span><h4>Graph-based RAG at STG Labs</h4><p>Worked on graph-based RAG systems during my internship: knowledge-graph construction driven by the Claude Agent SDK, with retrieval backed by Neo4j.</p><div class="chips" style="margin-top:14px"><span class="chip">Claude Agent SDK</span><span class="chip">Neo4j</span></div></article>
-      <article class="card hv tg c4 rv"><span class="lab">Where design meets code</span><h4 class="ph">[A decision that crossed both]</h4><p><span class="ph">[A moment where engineering knowledge improved a design, or the reverse.]</span></p></article>
+    <div class="zs">
+      <div class="z-sh">
+        <span class="z-cap">Selected work</span>
+        <h2 class="z-h2">Three projects. Hover one to preview it.</h2>
+      </div>
+      <div class="z-list" sc-camel-on-mouse-move="{{ listMove }}">
+      <a class="z-lrow" href="https://doc-insight-inky.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="DocInsight, web app prototype. Open the live demo in a new tab.">
+        <span class="z-n">01</span>
+        <span><span class="z-ttl">DocInsight</span><span class="z-sub">Web app prototype · Internship · UI only</span></span>
+        <span class="z-stk">React · Vite · Vitest · Vercel</span>
+        <span class="z-arr" aria-hidden="true">↗</span>
+        <span class="z-pv" aria-hidden="true">
+          <img src="images/docinsight.png" alt="" style="display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top">
+          <span class="z-pc"><b>Live demo</b>Every extracted field and answer shows its source, so people can check it in one click.</span>
+        </span>
+      </a>
+      <a class="z-lrow" href="https://github.com/novshita/AI-Student-Chatbot" target="_blank" rel="noopener noreferrer" aria-label="AI Chatbot for Personalized Student Assistance. Open the GitHub repository in a new tab.">
+        <span class="z-n">02</span>
+        <span><span class="z-ttl">AI Chatbot for Student Assistance</span><span class="z-sub">AI assistant · Team of 4 · Frontend UI/UX design · About 2 months</span></span>
+        <span class="z-stk">Flask · Google Gemini API · SQLite</span>
+        <span class="z-arr" aria-hidden="true">↗</span>
+        <span class="z-pv" aria-hidden="true">
+          <img src="images/ai-chatbot.png" alt="" style="display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top">
+          <span class="z-pc"><b>GitHub</b>Turns any topic into a 6-module learning path, with an AI tutor on every module page.</span>
+        </span>
+      </a>
+      <a class="z-lrow" href="https://github.com/novshita/Rate-My-Interview-App" target="_blank" rel="noopener noreferrer" aria-label="Rate My Interview, AI app. Open the GitHub repository in a new tab.">
+        <span class="z-n">03</span>
+        <span><span class="z-ttl">Rate My Interview</span><span class="z-sub">AI app · Solo · About 3 months</span></span>
+        <span class="z-stk">FastAPI · Ollama · SQLite · Docker</span>
+        <span class="z-arr" aria-hidden="true">↗</span>
+        <span class="z-pv" aria-hidden="true">
+          <img src="images/rate-my-interview.png" alt="" style="display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top">
+          <span class="z-pc"><b>GitHub</b>Writes questions from your resume and scores every answer, in a calm, readable interface.</span>
+        </span>
+      </a>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="about" class="sec" style="background:linear-gradient(180deg,#101014,#13131A 50%,#101014)">
+<section id="about" class="sec" style="background:linear-gradient(180deg,var(--bg),var(--bg2) 50%,var(--bg))">
   <div class="wrap">
     <div class="split">
       <div class="rv">
@@ -1062,13 +910,17 @@ section,footer{scroll-margin-top:72px}
           <span class="lab">Interests &amp; expertise</span>
           <div class="chips" style="margin-top:16px"><span class="chip v">Full-stack web development</span><span class="chip v">UI/UX design</span><span class="chip v">AI &amp; RAG systems</span><span class="chip v">Data science</span></div>
         </div>
-        <div class="rv">
-          <span class="lab">Skills &amp; tools</span>
-          <div class="skg" style="margin-top:16px">
-            <div><span class="lab" style="color:#C4B5FD">Languages</span><div class="chips"><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">SQL</span><span class="chip">HTML</span><span class="chip">CSS</span></div></div>
-            <div><span class="lab" style="color:#C4B5FD">Frameworks &amp; libraries</span><div class="chips"><span class="chip">FastAPI</span><span class="chip">Flask</span><span class="chip">React.js</span><span class="chip">Bootstrap</span><span class="chip">Jinja2</span><span class="chip">LangChain</span><span class="chip">Flutter</span><span class="chip">Chainlit</span><span class="chip">TensorFlow</span><span class="chip">Material</span><span class="chip">Redux</span><span class="chip">React Router</span></div></div>
-            <div><span class="lab" style="color:#C4B5FD">Databases</span><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">MySQL / SQLite</span><span class="chip">MongoDB</span><span class="chip">Neo4j</span></div></div>
-            <div><span class="lab" style="color:#C4B5FD">Dev tools</span><div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Docker</span><span class="chip">Visual Studio Code</span></div></div>
+                <div class="rv zs" style="min-width:0;overflow:hidden">
+          <div class="z-sub2"><span class="z-cap">Toolbox</span></div>
+          <div class="z-ticker">
+            <ul class="z-sr">
+              <li>Languages: Python, JavaScript, SQL, HTML, CSS.</li>
+              <li>Frameworks and libraries: FastAPI, Flask, React.js, Bootstrap, Jinja2, LangChain, Flutter, Chainlit, TensorFlow, Material, Redux, React Router.</li>
+              <li>Databases: PostgreSQL, MySQL, SQLite, MongoDB, Neo4j.</li>
+              <li>Dev tools: Git, GitHub, Docker, Visual Studio Code, Figma.</li>
+            </ul>
+            <div aria-hidden="true"><div class="z-track"><span class="z-chip">Python</span><span class="z-chip">JavaScript</span><span class="z-chip">SQL</span><span class="z-chip">HTML</span><span class="z-chip">CSS</span><span class="z-chip">FastAPI</span><span class="z-chip">Flask</span><span class="z-chip">React.js</span><span class="z-chip">Bootstrap</span><span class="z-chip">Jinja2</span><span class="z-chip">LangChain</span><span class="z-chip">Flutter</span><span class="z-chip">Python</span><span class="z-chip">JavaScript</span><span class="z-chip">SQL</span><span class="z-chip">HTML</span><span class="z-chip">CSS</span><span class="z-chip">FastAPI</span><span class="z-chip">Flask</span><span class="z-chip">React.js</span><span class="z-chip">Bootstrap</span><span class="z-chip">Jinja2</span><span class="z-chip">LangChain</span><span class="z-chip">Flutter</span></div></div>
+            <div aria-hidden="true"><div class="z-track z-rev"><span class="z-chip">Chainlit</span><span class="z-chip">TensorFlow</span><span class="z-chip">Material</span><span class="z-chip">Redux</span><span class="z-chip">React Router</span><span class="z-chip">PostgreSQL</span><span class="z-chip">MySQL / SQLite</span><span class="z-chip">MongoDB</span><span class="z-chip">Neo4j</span><span class="z-chip">Git</span><span class="z-chip">GitHub</span><span class="z-chip">Docker</span><span class="z-chip">Visual Studio Code</span><span class="z-chip">Figma</span><span class="z-chip">Chainlit</span><span class="z-chip">TensorFlow</span><span class="z-chip">Material</span><span class="z-chip">Redux</span><span class="z-chip">React Router</span><span class="z-chip">PostgreSQL</span><span class="z-chip">MySQL / SQLite</span><span class="z-chip">MongoDB</span><span class="z-chip">Neo4j</span><span class="z-chip">Git</span><span class="z-chip">GitHub</span><span class="z-chip">Docker</span><span class="z-chip">Visual Studio Code</span><span class="z-chip">Figma</span></div></div>
           </div>
         </div>
         <div class="rv">
@@ -1084,21 +936,24 @@ section,footer{scroll-margin-top:72px}
   </div>
 </section>
 
-<section id="contact" class="sec" style="padding-bottom:96px;overflow:hidden">
-  <div aria-hidden="true" style="position:absolute;left:50%;top:40px;width:640px;height:420px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(124,92,240,.28),transparent);pointer-events:none"></div>
-  <div class="wrap" style="position:relative;text-align:center">
-    <div class="rv" style="display:flex;flex-direction:column;align-items:center">
-      <div class="eyebrow"><i></i>08<b>Contact</b></div>
-      <h2 class="h2" style="font-size:clamp(38px,6vw,76px);max-width:900px">Got a problem worth <span class="grad">understanding?</span> Let's start there.</h2>
-      <p class="lede" style="margin-left:auto;margin-right:auto">I'm open to full-time roles in UI/UX design and full-stack development. Get in touch and let's talk.</p>
-      <a class="btn btn-p" style="margin-top:36px" href="mailto:novshita11@gmail.com">Start a conversation</a>
+<section id="contact" class="zs z-contact">
+  <div class="z-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap z-cin">
+    <span class="z-cap">Contact</span>
+    <h2 class="z-ch">Got a problem worth <span class="z-shine">understanding?</span> Let's start there.</h2>
+    <p class="z-cp">I'm open to full-time roles in UI/UX design and full-stack development.</p>
+    <div class="z-cta">
+      <span class="z-magw" sc-camel-on-mouse-move="{{ magMove }}" sc-camel-on-mouse-leave="{{ magLeave }}"><a class="z-btn z-mag" href="mailto:novshita11@gmail.com">Email me</a></span>
+      <button class="z-cpy" sc-camel-on-click="{{ copyEmail }}">{{ copyLabel }}</button>
+      <span class="z-sr" role="status" aria-live="polite">{{ copyNote }}</span>
     </div>
-    <div class="ct rv" style="text-align:left">
-      <a class="cx" href="mailto:novshita11@gmail.com"><span class="lab">Email</span><span>novshita11@gmail.com</span></a>
-      <a class="cx" href="https://www.linkedin.com/in/novshita-a-a1416825a" target="_blank" rel="noopener noreferrer"><span class="lab">LinkedIn</span><span>linkedin.com/in/novshita-a-a1416825a</span></a>
-      <a class="cx" href="https://github.com/novshita" target="_blank" rel="noopener noreferrer"><span class="lab">GitHub</span><span>github.com/novshita</span></a>
+    <div class="z-cgrid" sc-camel-on-mouse-move="{{ spot }}">
+      <a class="z-sp z-cc" href="mailto:novshita11@gmail.com"><span class="z-k">Email <span class="z-ar" aria-hidden="true">↗</span></span><span class="z-v">novshita11@gmail.com</span></a>
+      <a class="z-sp z-cc" href="https://www.linkedin.com/in/novshita-a-a1416825a" target="_blank" rel="noopener noreferrer"><span class="z-k">LinkedIn <span class="z-ar" aria-hidden="true">↗</span></span><span class="z-v">linkedin.com/in/novshita-a-a1416825a</span></a>
+      <a class="z-sp z-cc" href="https://github.com/novshita" target="_blank" rel="noopener noreferrer"><span class="z-k">GitHub <span class="z-ar" aria-hidden="true">↗</span></span><span class="z-v">github.com/novshita</span></a>
     </div>
   </div>
+  <div class="z-big" aria-hidden="true"><div class="z-track"><span>Let's build something good</span><b>✦</b><span>Let's build something good</span><b>✦</b><span>Let's build something good</span><b>✦</b><span>Let's build something good</span><b>✦</b></div></div>
 </section>
 </main>
 
@@ -1113,7 +968,7 @@ section,footer{scroll-margin-top:72px}
 </x-dc>
 <script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:10300}}">
 class Component extends DCLogic {
-  state = { full: false, csi: 0, menu: false, active: 'home', open: 0, pair: 0, ba: 'before', tab: 'sketches', step: 0, tog: true };
+  state = { theme: document.documentElement.dataset.theme || 'dark', full: false, csi: 0, menu: false, active: 'home', open: 0, pair: 0, ba: 'before', tab: 'sketches', step: 0, tog: true, pin: 'auto', copied: false };
 
   componentDidMount() {
     this._s = () => this.onScroll();
@@ -1193,6 +1048,20 @@ class Component extends DCLogic {
     const csBtns = csData.map((c, i) => ({ label: 'Case study ' + (i + 1), on: s.csi === i, pick: () => this.setState({ csi: i }) }));
 
     return {
+      pin: s.pin, pinned: s.pin === 'build',
+      togglePin: () => this.setState({ pin: s.pin === 'build' ? 'auto' : 'build' }),
+      heroMove: (e) => { const el = e.currentTarget, r = el.getBoundingClientRect(); el.classList.add('z-live'); el.style.setProperty('--zx', (e.clientX - r.left) + 'px'); el.style.setProperty('--zy', (e.clientY - r.top) + 'px'); },
+      heroLeave: (e) => { const el = e.currentTarget; el.classList.remove('z-live'); el.style.removeProperty('--zx'); el.style.removeProperty('--zy'); },
+      copyLabel: s.copied ? 'Copied \u2713' : 'Copy email address',
+      copyNote: s.copied ? 'Email address copied to the clipboard.' : '',
+      copyEmail: () => { try { navigator.clipboard.writeText('novshita11@gmail.com').catch(() => {}); } catch (e) {} this.setState({ copied: true }); setTimeout(() => this.setState({ copied: false }), 2200); },
+      spot: (e) => { e.currentTarget.querySelectorAll('.z-sp').forEach((c) => { const r = c.getBoundingClientRect(); c.style.setProperty('--x', (e.clientX - r.left) + 'px'); c.style.setProperty('--y', (e.clientY - r.top) + 'px'); }); },
+      magMove: (e) => { const w = e.currentTarget, b = w.firstElementChild, r = w.getBoundingClientRect(); b.style.transform = 'translate(' + ((e.clientX - (r.left + r.width / 2)) * 0.3) + 'px,' + ((e.clientY - (r.top + r.height / 2)) * 0.4) + 'px)'; },
+      listMove: (e) => { const el = e.currentTarget, r = el.getBoundingClientRect(); el.style.setProperty('--px', Math.max(Math.min(e.clientX - r.left, r.width - 420), 0) + 'px'); el.style.setProperty('--py', (e.clientY - r.top) + 'px'); },
+      magLeave: (e) => { e.currentTarget.firstElementChild.style.transform = ''; },
+      isDark: s.theme === 'dark', isLight: s.theme === 'light',
+      themeLabel: s.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
+      toggleTheme: () => { const n = s.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = n; try { localStorage.setItem('theme', n); } catch (e) {} this.setState({ theme: n }); },
       navItems, insights, pairs, tabs, stepBtns, csBtns, cs: csData[s.csi],
       csCards: csData.map((c, i) => ({ n: 'Case study 0' + (i + 1), name: c.name, core: c.core, ov: c.ov, ld: c.ld, oc: c.oc, open: () => this.setState({ csi: i, full: true }) })),
       full: s.full, quick: !s.full,
