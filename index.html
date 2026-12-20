@@ -282,6 +282,8 @@
   src: url("fonts/SpaceGrotesk-5e6c874a.woff2") format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+/* Poppins SemiBold (hero name), from Fontshare */
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url("fonts/Poppins-SemiBold.woff2") format('woff2')}
 </style>
 <style>
 :root{--r:14px;color-scheme:dark;--bg:#101014;--bg2:#13131A;--s1:#17171E;--s2:#1F1F29;--s3:#2A2A35;--tx:#F5F5F7;--tx2:#D4D4D8;--mu:#A1A1AA;--vi:#A78BFA;--vi2:#7C5CF0;--vi3:#C4B5FD;--vih:#BBA5FC;--pe:#FFB38A;--w:255,255,255;--vr:167,139,250;--pr:255,179,138;--bgr:16,16,20;--s1r:23,23,30;--v2r:124,92,240}
@@ -632,6 +634,15 @@ section,footer{scroll-margin-top:72px}
 @media (max-width:600px){.cs-wfs,.cs-hfs{grid-template-columns:1fr;max-width:none}}
 .z-tm{display:none}
 @media (hover:none){.z-hm{display:none}.z-tm{display:inline}.z-hero:not([data-pin=build]) .z-build,.z-hero:not([data-pin=build]) .z-lens{display:none}}
+.z-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.z-l{display:inline-grid;overflow:hidden;vertical-align:top;height:1.2em;width:.82em;justify-items:center}
+.z-l b{grid-area:1/1;display:block;font-weight:inherit;line-height:1.2em}
+.z-l b:last-child{transform:translateY(110%)}
+.z-l b:first-child{animation:znA 12s cubic-bezier(.65,0,.25,1) infinite;animation-delay:calc(var(--i)*.14s)}
+.z-l b:last-child{animation:znB 12s cubic-bezier(.65,0,.25,1) infinite;animation-delay:calc(var(--i)*.14s)}
+@keyframes znA{0%,38%{transform:translateY(0)}44%{transform:translateY(-110%)}44.1%,88%{transform:translateY(110%)}94%,100%{transform:translateY(0)}}
+@keyframes znB{0%,38%{transform:translateY(110%)}44%,88%{transform:translateY(0)}94%{transform:translateY(-110%)}94.1%,100%{transform:translateY(110%)}}
+@media (prefers-reduced-motion:reduce){.z-l b{animation:none!important}}
 /* ===== Option C: split hero, toolbox ticker, contact (prefixed z-) ===== */
 @property --zx{syntax:'<length-percentage>';inherits:true;initial-value:-999px}
 @property --zy{syntax:'<length-percentage>';inherits:true;initial-value:-999px}
@@ -669,7 +680,7 @@ section,footer{scroll-margin-top:72px}
 .z-lens::after{content:"</> build";position:absolute;left:50%;top:-12px;transform:translateX(-50%);padding:2px 10px;border-radius:999px;background:#A78BFA;color:#101014;font:500 12px 'JetBrains Mono',monospace;white-space:nowrap}
 .z-hero[data-pin=build] .z-lens{display:none}
 .z-content{position:relative;z-index:1;max-width:1000px}
-.z-name{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;line-height:1.3;color:var(--h)}
+.z-name{font-family:'Poppins',sans-serif;font-size:clamp(24px,3.1vw,34px);font-weight:600;line-height:1.2;letter-spacing:.02em;color:var(--h)}
 .z-role{font-size:15px;color:var(--c);margin-top:4px}
 .z-sel{position:relative;display:block;margin:32px 0 0;padding:8px 0}
 .z-sel::before{content:"";position:absolute;inset:0;border:1px solid var(--vi);pointer-events:none}
@@ -796,22 +807,17 @@ section,footer{scroll-margin-top:72px}
   <div class="z-layer z-design" aria-hidden="true"><div class="z-gridl"></div><div class="z-glow"></div></div>
   <div class="wrap z-pad" style="position:relative;z-index:1">
     <div class="z-content">
-      <div class="z-fu"><p class="z-name">Novshita A</p>
+      <div class="z-fu"><p class="z-name"><span class="z-vh">Novshita A, portfolio</span><span class="z-nm" aria-hidden="true"><span class="z-l" style="--i:0"><b>N</b><b>P</b></span><span class="z-l" style="--i:1"><b>O</b><b>O</b></span><span class="z-l" style="--i:2"><b>V</b><b>R</b></span><span class="z-l" style="--i:3"><b>S</b><b>T</b></span><span class="z-l" style="--i:4"><b>H</b><b>F</b></span><span class="z-l" style="--i:5"><b>I</b><b>O</b></span><span class="z-l" style="--i:6"><b>T</b><b>L</b></span><span class="z-l" style="--i:7"><b>A</b><b>I</b></span><span class="z-l" style="--i:8"><b></b><b>O</b></span></span></p>
       <p class="z-role">AI Engineer · Full-Stack Developer · UI/UX Designer</p></div>
       <div class="z-sel">
         <i></i><i></i><i></i><i></i>
         <h1 class="z-h1">
-          <span class="z-w"><span style="animation-delay:.15s">I</span></span>
-          <span class="z-w"><span style="animation-delay:.22s">research</span></span>
-          <span class="z-w"><span style="animation-delay:.3s">the</span></span>
-          <span class="z-w"><span style="animation-delay:.38s">problem,</span></span>
-          <span class="z-w"><span style="animation-delay:.48s">design</span></span>
-          <span class="z-w"><span style="animation-delay:.56s">the</span></span>
-          <span class="z-w"><span style="animation-delay:.64s">solution,</span></span>
-          <span class="z-w"><span style="animation-delay:.74s">and</span></span>
-          <span class="z-hl"><span class="z-w"><span style="animation-delay:.86s">build</span></span>
-          <span class="z-w"><span style="animation-delay:.94s">it</span></span>
-          <span class="z-w"><span style="animation-delay:1.02s">myself.</span></span></span>
+          <span class="z-w"><span style="animation-delay:.15s">Researching,</span></span>
+          <span class="z-w"><span style="animation-delay:.27s">designing,</span></span>
+          <span class="z-w"><span style="animation-delay:.4s">and</span></span>
+          <span class="z-w"><span style="animation-delay:.48s">prototyping</span></span>
+          <span class="z-hl"><span class="z-w"><span style="animation-delay:.62s">simpler</span></span>
+          <span class="z-w"><span style="animation-delay:.74s">experiences.</span></span></span>
         </h1>
         <span class="z-stag z-fu" style="animation-delay:1.3s" aria-hidden="true">Heading · Space Grotesk 600 · 84 / 88</span>
       </div>
@@ -828,7 +834,7 @@ section,footer{scroll-margin-top:72px}
     <div class="z-gridl2"></div>
     <div class="wrap z-pad" style="position:relative">
       <div class="z-tab">index.html</div>
-<pre class="z-code"><span class="z-row"><span class="z-ln">1</span><span class="z-tg">&lt;section</span> <span class="z-at">class</span>=<span class="z-st">"hero"</span><span class="z-tg">&gt;</span></span><span class="z-row"><span class="z-ln">2</span>  <span class="z-tg">&lt;p</span> <span class="z-at">class</span>=<span class="z-st">"name"</span><span class="z-tg">&gt;</span><span class="z-tx">Novshita A</span><span class="z-tg">&lt;/p&gt;</span></span><span class="z-row"><span class="z-ln">3</span>  <span class="z-tg">&lt;p</span> <span class="z-at">class</span>=<span class="z-st">"role"</span><span class="z-tg">&gt;</span><span class="z-tx">AI Engineer · Full-Stack Developer · UI/UX Designer</span><span class="z-tg">&lt;/p&gt;</span></span><span class="z-row"><span class="z-ln">4</span>  <span class="z-tg">&lt;h1&gt;</span><span class="z-tx">I research the problem,</span></span><span class="z-row"><span class="z-ln">5</span>      <span class="z-tx">design the solution,</span></span><span class="z-row"><span class="z-ln">6</span>      <span class="z-tx">and build it myself.</span><span class="z-tg">&lt;/h1&gt;</span></span><span class="z-row"><span class="z-ln">7</span>  <span class="z-tg">&lt;p</span> <span class="z-at">class</span>=<span class="z-st">"lead"</span><span class="z-tg">&gt;</span><span class="z-tx">B.E. in AI and Data Science.</span></span><span class="z-row"><span class="z-ln">8</span>      <span class="z-tx">AI intern at STG Labs.</span><span class="z-tg">&lt;/p&gt;</span></span><span class="z-row"><span class="z-ln">9</span>  <span class="z-tg">&lt;a</span> <span class="z-at">class</span>=<span class="z-st">"btn"</span> <span class="z-at">href</span>=<span class="z-st">"#work"</span><span class="z-tg">&gt;</span><span class="z-tx">View my work</span><span class="z-tg">&lt;/a&gt;</span></span><span class="z-row"><span class="z-ln">10</span><span class="z-tg">&lt;/section&gt;</span></span></pre>
+<pre class="z-code"><span class="z-row"><span class="z-ln">1</span><span class="z-tg">&lt;section</span> <span class="z-at">class</span>=<span class="z-st">"hero"</span><span class="z-tg">&gt;</span></span><span class="z-row"><span class="z-ln">2</span>  <span class="z-tg">&lt;p</span> <span class="z-at">class</span>=<span class="z-st">"name"</span><span class="z-tg">&gt;</span><span class="z-tx">Novshita A</span><span class="z-tg">&lt;/p&gt;</span></span><span class="z-row"><span class="z-ln">3</span>  <span class="z-tg">&lt;p</span> <span class="z-at">class</span>=<span class="z-st">"role"</span><span class="z-tg">&gt;</span><span class="z-tx">AI Engineer · Full-Stack Developer · UI/UX Designer</span><span class="z-tg">&lt;/p&gt;</span></span><span class="z-row"><span class="z-ln">4</span>  <span class="z-tg">&lt;h1&gt;</span><span class="z-tx">Researching, designing,</span></span><span class="z-row"><span class="z-ln">5</span>      <span class="z-tx">and prototyping</span></span><span class="z-row"><span class="z-ln">6</span>      <span class="z-tx">simpler experiences.</span><span class="z-tg">&lt;/h1&gt;</span></span><span class="z-row"><span class="z-ln">7</span>  <span class="z-tg">&lt;p</span> <span class="z-at">class</span>=<span class="z-st">"lead"</span><span class="z-tg">&gt;</span><span class="z-tx">B.E. in AI and Data Science.</span></span><span class="z-row"><span class="z-ln">8</span>      <span class="z-tx">AI intern at STG Labs.</span><span class="z-tg">&lt;/p&gt;</span></span><span class="z-row"><span class="z-ln">9</span>  <span class="z-tg">&lt;a</span> <span class="z-at">class</span>=<span class="z-st">"btn"</span> <span class="z-at">href</span>=<span class="z-st">"#work"</span><span class="z-tg">&gt;</span><span class="z-tx">View my work</span><span class="z-tg">&lt;/a&gt;</span></span><span class="z-row"><span class="z-ln">10</span><span class="z-tg">&lt;/section&gt;</span></span></pre>
     </div>
   </div>
   <div class="z-lens" aria-hidden="true"></div>
