@@ -334,7 +334,7 @@ section,footer{scroll-margin-top:72px}
 .nav{position:sticky;top:0;z-index:50;background:rgba(var(--bgr),.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(var(--w),.07)}
 .navin{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:68px}
 .brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px}
-.mono{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--vi),var(--pe));color:var(--bg);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px}
+.mono{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--vi),var(--pe));color:var(--bg);font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-weight:700;font-size:13px;letter-spacing:-.04em}
 .links{display:flex;gap:4px}
 .nl{padding:10px 14px;border-radius:8px;font-size:14px;color:var(--mu);transition:color .2s,background .2s;position:relative}
 .nl:hover{color:var(--tx);background:rgba(var(--w),.05)}
@@ -784,7 +784,7 @@ section,footer{scroll-margin-top:72px}
 
 <header class="nav">
   <div class="wrap navin">
-    <a class="brand" href="#home" aria-label="Back to top"><span class="mono">NA</span><span>Novshita A</span></a>
+    <a class="brand" href="#home" aria-label="Back to top"><span class="mono" aria-hidden="true">&lt;/&gt;</span><span>Novshita A</span></a>
     <nav class="links" aria-label="Primary">
       <sc-for list="{{navItems}}" as="n" hint-placeholder-count="7">
         <a class="nl" href="{{ n.href }}" aria-current="{{ n.cur }}">{{ n.label }}</a>
