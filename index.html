@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Novshita A | Portfolio</title>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <script src="vendor/react.production.min.js"></script>
@@ -627,6 +628,10 @@ section,footer{scroll-margin-top:72px}
 .cs-dec{margin:16px 0 24px;padding-left:20px;max-width:640px;list-style:disc}
 .cs-dec li{margin-top:10px;font-size:16px;line-height:1.6;color:var(--c)}
 .cs-dec b{color:var(--h);font-weight:600}
+@media (max-width:900px){.cs-main,.cs-grid>*{min-width:0}.cs-sts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.cs-wfs,.cs-hfs{grid-template-columns:1fr;max-width:none}}
+.z-tm{display:none}
+@media (hover:none){.z-hm{display:none}.z-tm{display:inline}.z-hero:not([data-pin=build]) .z-build,.z-hero:not([data-pin=build]) .z-lens{display:none}}
 /* ===== Option C: split hero, toolbox ticker, contact (prefixed z-) ===== */
 @property --zx{syntax:'<length-percentage>';inherits:true;initial-value:-999px}
 @property --zy{syntax:'<length-percentage>';inherits:true;initial-value:-999px}
@@ -832,7 +837,7 @@ section,footer{scroll-margin-top:72px}
     <div class="z-ctrlin">
       <span class="z-hint">
         <svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 8-6 2-3 6z"></path></svg>
-        Move your cursor over the headline to see how it's built.
+        <span class="z-hm">Move your cursor over the headline to see how it's built.</span><span class="z-tm">Tap View source to see how it's built.</span>
       </span>
       <span class="z-sv">View source
         <button class="z-tt" role="switch" aria-checked="{{ pinned }}" aria-label="Show the code version of this page" sc-camel-on-click="{{ togglePin }}">
@@ -845,9 +850,8 @@ section,footer{scroll-margin-top:72px}
 
 <section id="research" class="zs cs-sec">
   <div class="wrap cs-hero rv"><span class="cs-cap">Selected work</span><h2 class="cs-h1">Three case studies</h2>
-    <p>Each one follows the same path: the problem, who it is for, how I worked on it, and what came out. Open any project's links to explore further.</p>
-    <nav class="cs-jump" aria-label="Case studies"><a href="#docinsight"><b>01</b>DocInsight</a><a href="#chatbot"><b>02</b>Student Chatbot</a><a href="#interview"><b>03</b>Rate My Interview</a></nav>
-    <span class="cs-legend"><i></i>Dashed boxes mark details still to be added.</span></div>
+    <p>Each one follows the same path: the problem, how I worked on it, and what came out.</p>
+    <nav class="cs-jump" aria-label="Case studies"><a href="#docinsight"><b>01</b>DocInsight</a><a href="#chatbot"><b>02</b>Student Chatbot</a><a href="#interview"><b>03</b>Rate My Interview</a></nav></div>
   <div id="docinsight" class="cs-item"><div class="cs-grid">
 <div class="cs-rail rv"><div class="cs-no" aria-hidden="true">01</div><span class="cs-cap" style="display:block;margin-top:8px">Case study 01</span><h2>DocInsight</h2><p class="cs-one">A document workspace where every answer shows its source.</p><dl class="cs-meta"><div><dt>Role</dt><dd>UI/UX design and front end</dd></div><div><dt>Type</dt><dd>Web app</dd></div><div><dt>Stack</dt><dd>React, Vite</dd></div><div><dt>Status</dt><dd>Live demo</dd></div></dl></div>
 <div class="cs-main"><div class="cs-blk rv"><h3>Overview</h3><p class="cs-lead">How do you get someone to trust data that an AI extracted from their documents?</p><p>DocInsight is a document workspace. You can classify PDFs, review the extracted data as a table or JSON, and ask questions with your files.</p></div><div class="cs-blk rv"><h3>Outcome</h3><p>DocInsight is a working prototype with a live demo. Every extracted field shows a confidence percentage, and only the uncertain ones are flagged for review.</p>
@@ -863,7 +867,7 @@ section,footer{scroll-margin-top:72px}
     <div class="zs">
       <div class="z-sh">
         <span class="z-cap">Selected work</span>
-        <h2 class="z-h2">Three projects. Hover one to preview it.</h2>
+        <h2 class="z-h2">Three projects.<span class="z-hm"> Hover one to preview it.</span></h2>
       </div>
       <div class="z-list" sc-camel-on-mouse-move="{{ listMove }}">
       <a class="z-lrow" href="https://doc-insight-inky.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="DocInsight, web app prototype. Open the live demo in a new tab.">
