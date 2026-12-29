@@ -635,14 +635,16 @@ section,footer{scroll-margin-top:72px}
 .z-tm{display:none}
 @media (hover:none){.z-hm{display:none}.z-tm{display:inline}.z-hero:not([data-pin=build]) .z-build,.z-hero:not([data-pin=build]) .z-lens{display:none}}
 .z-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.z-l{display:inline-grid;overflow:hidden;vertical-align:top;height:1.2em;width:.82em;justify-items:center}
+.z-l{display:inline-grid;overflow:hidden;vertical-align:top;height:1.2em;width:.82em;grid-template-columns:minmax(0,1fr);justify-items:center}
 .z-l b{grid-area:1/1;display:block;font-weight:inherit;line-height:1.2em}
 .z-l b:last-child{transform:translateY(110%)}
 .z-l b:first-child{animation:znA 12s cubic-bezier(.65,0,.25,1) infinite;animation-delay:calc(var(--i)*.14s)}
 .z-l b:last-child{animation:znB 12s cubic-bezier(.65,0,.25,1) infinite;animation-delay:calc(var(--i)*.14s)}
 @keyframes znA{0%,38%{transform:translateY(0)}44%{transform:translateY(-110%)}44.1%,88%{transform:translateY(110%)}94%,100%{transform:translateY(0)}}
 @keyframes znB{0%,38%{transform:translateY(110%)}44%,88%{transform:translateY(0)}94%{transform:translateY(-110%)}94.1%,100%{transform:translateY(110%)}}
-@media (prefers-reduced-motion:reduce){.z-l b{animation:none!important}}
+@keyframes znW{0%,38%{width:var(--wa)}44%,88%{width:var(--wb)}94%,100%{width:var(--wa)}}
+.z-l.z-v{width:var(--wa);animation:znW 12s cubic-bezier(.65,0,.25,1) infinite;animation-delay:calc(var(--i)*.14s)}
+@media (prefers-reduced-motion:reduce){.z-l b{animation:none!important}.z-l.z-v{animation:none!important}}
 /* ===== Option C: split hero, toolbox ticker, contact (prefixed z-) ===== */
 @property --zx{syntax:'<length-percentage>';inherits:true;initial-value:-999px}
 @property --zy{syntax:'<length-percentage>';inherits:true;initial-value:-999px}
@@ -776,6 +778,7 @@ section,footer{scroll-margin-top:72px}
 .z-shine{color:var(--vi);-webkit-text-fill-color:currentColor}
 .z-w>span,.z-fu{animation:none!important;transform:none!important;opacity:1!important}
 }
+@media (min-width:901px){.z-name{font-size:clamp(26px,2.9vw,50px)}.z-pad{padding-top:calc(153px - 1.2*clamp(26px,2.9vw,50px))}}
 @media (max-width:900px){.z-hero{min-height:0}.z-pad{padding-top:72px}.z-code{font-size:13px}.z-cgrid{grid-template-columns:1fr}.z-contact{padding-top:80px}}
 </style>
 </helmet>
@@ -807,7 +810,7 @@ section,footer{scroll-margin-top:72px}
   <div class="z-layer z-design" aria-hidden="true"><div class="z-gridl"></div><div class="z-glow"></div></div>
   <div class="wrap z-pad" style="position:relative;z-index:1">
     <div class="z-content">
-      <div class="z-fu"><p class="z-name"><span class="z-vh">Novshita A, portfolio</span><span class="z-nm" aria-hidden="true"><span class="z-l" style="--i:0"><b>N</b><b>P</b></span><span class="z-l" style="--i:1"><b>O</b><b>O</b></span><span class="z-l" style="--i:2"><b>V</b><b>R</b></span><span class="z-l" style="--i:3"><b>S</b><b>T</b></span><span class="z-l" style="--i:4"><b>H</b><b>F</b></span><span class="z-l" style="--i:5"><b>I</b><b>O</b></span><span class="z-l" style="--i:6"><b>T</b><b>L</b></span><span class="z-l" style="--i:7"><b>A</b><b>I</b></span><span class="z-l" style="--i:8"><b></b><b>O</b></span></span></p>
+      <div class="z-fu"><p class="z-name"><span class="z-vh">Novshita A, portfolio</span><span class="z-nm" aria-hidden="true"><span class="z-l z-v" style="--i:0;--wa:0.795em;--wb:0.668em"><b>N</b><b>P</b></span><span class="z-l z-v" style="--i:1;--wa:0.845em;--wb:0.845em"><b>O</b><b>O</b></span><span class="z-l z-v" style="--i:2;--wa:0.771em;--wb:0.701em"><b>V</b><b>R</b></span><span class="z-l z-v" style="--i:3;--wa:0.669em;--wb:0.637em"><b>S</b><b>T</b></span><span class="z-l z-v" style="--i:4;--wa:0.777em;--wb:0.59em"><b>H</b><b>F</b></span><span class="z-l z-v" style="--i:5;--wa:0.338em;--wb:0.845em"><b>I</b><b>O</b></span><span class="z-l z-v" style="--i:6;--wa:0.637em;--wb:0.519em"><b>T</b><b>L</b></span><span class="z-l z-v" style="--i:7;--wa:0.776em;--wb:0.338em"><b>A</b><b>I</b></span><span class="z-l z-v" style="--i:8;--wa:0em;--wb:0.845em"><b></b><b>O</b></span></span></p>
       <p class="z-role">AI Engineer · Full-Stack Developer · UI/UX Designer</p></div>
       <div class="z-sel">
         <i></i><i></i><i></i><i></i>
@@ -873,7 +876,7 @@ section,footer{scroll-margin-top:72px}
     <div class="zs">
       <div class="z-sh">
         <span class="z-cap">Selected work</span>
-        <h2 class="z-h2">Three projects.<span class="z-hm"> Hover one to preview it.</span></h2>
+        <h2 class="z-h2">Six projects.<span class="z-hm"> Hover one to preview it.</span></h2>
       </div>
       <div class="z-list" sc-camel-on-mouse-move="{{ listMove }}">
       <a class="z-lrow" href="https://doc-insight-inky.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="DocInsight, web app prototype. Open the live demo in a new tab.">
@@ -906,6 +909,36 @@ section,footer{scroll-margin-top:72px}
           <span class="z-pc"><b>GitHub</b>Writes questions from your resume and scores every answer, in a calm, readable interface.</span>
         </span>
       </a>
+      <a class="z-lrow" href="https://github.com/novshita/Celestara" target="_blank" rel="noopener noreferrer" aria-label="Celestara, AI web app. Open the GitHub repository in a new tab.">
+        <span class="z-n">04</span>
+        <span><span class="z-ttl">Celestara</span><span class="z-sub">AI web app · Astrology guide</span></span>
+        <span class="z-stk">FastAPI · Next.js · PostgreSQL · Claude</span>
+        <span class="z-arr" aria-hidden="true">↗</span>
+        <span class="z-pv" aria-hidden="true">
+          <img src="images/celestara.jpg" alt="" style="display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top">
+          <span class="z-pc"><b>GitHub</b>Reads your birth chart in both Vedic and Western astrology. The system calculates, and the AI explains.</span>
+        </span>
+      </a>
+      <a class="z-lrow" href="https://github.com/novshita/Nutrition-Garden" target="_blank" rel="noopener noreferrer" aria-label="Nutrition Garden, web app. Open the GitHub repository in a new tab.">
+        <span class="z-n">05</span>
+        <span><span class="z-ttl">Nutrition Garden</span><span class="z-sub">Web app · Wellness tracker with an AI companion</span></span>
+        <span class="z-stk">Next.js · FastAPI · PostgreSQL · OpenAI</span>
+        <span class="z-arr" aria-hidden="true">↗</span>
+        <span class="z-pv" aria-hidden="true">
+          <img src="images/nutrition-garden.jpg" alt="" style="display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top">
+          <span class="z-pc"><b>GitHub</b>Tracks food, workouts and sleep, and grows a garden as you look after yourself. A missed day never lowers progress.</span>
+        </span>
+      </a>
+      <a class="z-lrow" href="https://github.com/novshita/Rag-citation-agent" target="_blank" rel="noopener noreferrer" aria-label="RAG Citation Agent, AI app. Open the GitHub repository in a new tab.">
+        <span class="z-n">06</span>
+        <span><span class="z-ttl">RAG Citation Agent</span><span class="z-sub">AI app · Answers with verified quotes</span></span>
+        <span class="z-stk">Python · RAG · Pydantic · Docker</span>
+        <span class="z-arr" aria-hidden="true">↗</span>
+        <span class="z-pv" aria-hidden="true">
+          <img src="images/rag-citation-agent.jpg" alt="" style="display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top">
+          <span class="z-pc"><b>GitHub</b>Answers only from your documents, checks every quote against the source, and says so when the answer isn't there.</span>
+        </span>
+      </a>
       </div>
     </div>
   </div>
@@ -917,8 +950,9 @@ section,footer{scroll-margin-top:72px}
       <div class="rv">
         <div class="eyebrow"><i></i>07<b>About</b></div>
         <h2 class="h2" style="font-size:clamp(32px,3.6vw,46px)">A bit about me</h2>
-        <div class="card tg" style="margin-top:32px;padding:32px">
-          <p class="lede" style="margin:0;font-size:17px">I'm a B.E. graduate in Artificial Intelligence and Data Science who designs and builds web products, from the interface to the APIs behind it. As an AI intern at STG Labs, I've built pipeline components for a code analysis platform and turned Figma prototypes into working UI. I'm looking for a full-time role where design and development meet.</p>
+        <div class="card tg" style="margin-top:32px;padding:28px;display:flex;flex-direction:column;gap:20px">
+          <img src="images/novshita-photo.jpg" alt="Portrait of Novshita A" width="640" height="640" style="display:block;width:100%;height:290px;object-fit:cover;object-position:center 30%;border-radius:18px;border:1px solid var(--ln)">
+          <p class="lede" style="margin:0;font-size:16px">I'm an AI engineer and full-stack developer with a strength in UI/UX design, with a B.E. in Artificial Intelligence and Data Science from CMR Institute of Technology. As an AI intern at STG Labs, I build pipeline components for a code analysis platform and turn Figma prototypes into working UI. I enjoy taking a product from first sketches to working code, and I'm looking for a full-time full-stack role where design and engineering meet.</p>
         </div>
       </div>
       <div style="display:flex;flex-direction:column;gap:40px">
@@ -947,6 +981,13 @@ section,footer{scroll-margin-top:72px}
             <div class="tli"><span class="num">2022 – 2026</span><h4 class="hd" style="font-size:17px;font-weight:600;margin:6px 0 2px">B.E. in Artificial Intelligence and Data Science</h4><p class="muted" style="font-size:14px">CMR Institute of Technology</p></div>
           </div>
         </div>
+        <div class="rv">
+          <span class="lab">Certifications</span>
+          <div class="tl" style="margin-top:28px;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))">
+            <div class="tli"><span class="num">Udemy</span><h4 class="hd" style="font-size:17px;font-weight:600;margin:6px 0 2px">SQL Programming for Beginners</h4></div>
+            <div class="tli"><span class="num">Interaction Design Foundation</span><h4 class="hd" style="font-size:17px;font-weight:600;margin:6px 0 2px">AI for Designers</h4><p class="muted" style="font-size:14px">Top 10% in class</p></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -957,7 +998,7 @@ section,footer{scroll-margin-top:72px}
   <div class="wrap z-cin">
     <span class="z-cap">Contact</span>
     <h2 class="z-ch">Got a problem worth <span class="z-shine">understanding?</span> Let's start there.</h2>
-    <p class="z-cp">I'm open to full-time roles in UI/UX design and full-stack development.</p>
+    <p class="z-cp">I'm open to full-time roles in AI engineering, full-stack development and UI/UX design.</p>
     <div class="z-cta">
       <span class="z-magw" sc-camel-on-mouse-move="{{ magMove }}" sc-camel-on-mouse-leave="{{ magLeave }}"><a class="z-btn z-mag" href="mailto:novshita11@gmail.com">Email me</a></span>
       <button class="z-cpy" sc-camel-on-click="{{ copyEmail }}">{{ copyLabel }}</button>
